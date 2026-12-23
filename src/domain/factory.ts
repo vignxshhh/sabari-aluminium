@@ -93,3 +93,22 @@ export const newQuotation = (values: Partial<QuotationContent> = {}): QuotationC
   terms: [],
   ...values,
 })
+
+/** Removes the values the database adds, leaving only what the form edits. */
+export function toEditable(saved: QuotationContent): QuotationContent {
+  const pick = <T extends object>(shape: T, source: object): T =>
+    Object.fromEntries(
+      Object.entries(shape).map(([key, value]) => [key, (source as Record<string, unknown>)[key] ?? value]),
+    ) as T
+  const content = pick(newQuotation(), saved)
+  return {
+    ...content,
+    customer: pick(emptyCustomer(), saved.customer),
+    groups: saved.groups.map((group) => ({
+      ...pick(newGroup(), group),
+      specifications: pick(emptySpecifications(), group.specifications ?? {}),
+      rows: group.rows.map((row) => pick(newRow(), row)),
+    })),
+    charges: saved.charges.map((charge) => pick(newCharge(), charge)),
+  }
+}

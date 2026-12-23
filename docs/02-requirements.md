@@ -4,17 +4,17 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 
 ## Login and users (§6)
 
-- [ ] AUTH-1 (P3) Email and password login, logout, session kept after closing the browser
+- [x] AUTH-1 (P3) Email and password login, logout, session kept after closing the browser
 - [ ] AUTH-2 (P3) Forgot password and password reset
-- [ ] AUTH-3 (P3) Pages unavailable without login
+- [x] AUTH-3 (P3) Pages unavailable without login
 - [x] AUTH-4 (P2) Admin and Employee roles enforced by the database
 - [ ] AUTH-5 (P7) Admin can change staff roles and deactivate staff; **changed:** logins are created in Supabase (D-09)
 
 ## Layout and usability (§4, §5, §31)
 
-- [ ] UI-1 (P3) Collapsible sidebar with the seven sections, user details and logout
-- [ ] UI-2 (P3) Header with page title and Create Quotation button
-- [ ] UI-3 (P3) Specified colours, Inter font, consistent components
+- [x] UI-1 (P3) Collapsible sidebar with the seven sections, user details and logout
+- [x] UI-2 (P3) Header with page title and Create Quotation button
+- [x] UI-3 (P3) Specified colours, Inter font, consistent components
 - [ ] UI-4 (P8) Works on desktop, tablet and phone
 - [ ] UI-5 (P8) Loading, empty, error and success states; confirmation dialogs
 - [ ] UI-6 (P8) Labels, keyboard use, visible focus, readable contrast
@@ -23,35 +23,35 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 
 - [x] QUO-1 (P2) Unique automatic number such as SA-2026-0001, safe with simultaneous users; **changed:** issued on first save (D-01)
 - [ ] QUO-2 (P7) Prefix, padding, and calendar-year, financial-year or continuous numbering configurable
-- [ ] QUO-3 (P4) Date defaults to today in India and is editable
-- [ ] QUO-4 (P4) Optional valid-until, project name and reference number
-- [ ] QUO-5 (P4) Prepared by, and status
+- [x] QUO-3 (P4) Date defaults to today in India and is editable
+- [x] QUO-4 (P4) Optional valid-until, project name and reference number
+- [x] QUO-5 (P4) Prepared by, and status
 
 ## Customer in quotation (§10)
 
-- [ ] CUS-1 (P4) Search and select a customer, filling in their details
-- [ ] CUS-2 (P4) Add a new customer inside the quotation; saved with it
-- [ ] CUS-3 (P4) All fields: name, company, mobile, alternate mobile, email, billing address, site address, city, PIN, GSTIN, notes
-- [ ] CUS-4 (P4) Only the name is required
-- [ ] CUS-5 (P4) "Site address same as billing" checkbox
+- [x] CUS-1 (P4) Search and select a customer, filling in their details
+- [x] CUS-2 (P4) Add a new customer inside the quotation; saved with it
+- [x] CUS-3 (P4) All fields: name, company, mobile, alternate mobile, email, billing address, site address, city, PIN, GSTIN, notes
+- [x] CUS-4 (P4) Only the name is required
+- [x] CUS-5 (P4) "Site address same as billing" checkbox
 
 ## Products (§11)
 
 - [x] PRD-1 (P2) Thirteen preconfigured categories
 - [ ] PRD-2 (P6) Add, edit, search, deactivate and reactivate products
 - [ ] PRD-3 (P6) Name, category, description, pricing method, rate, specifications, colour, finish, optional image, status, dates
-- [ ] PRD-4 (P4) Selecting a product fills in description, specifications and rate, all still editable
+- [x] PRD-4 (P4) Selecting a product fills in description, specifications and rate, all still editable
 - [x] PRD-5 (P2) Product changes never affect saved quotations
 - [x] PRD-6 (P2) Products are deactivated, never deleted
 
 ## Material specifications and templates (§12, §13)
 
-- [ ] SPC-1 (P4) Finish, colour, track, section, glass type, glass thickness, accessories and box size options
-- [ ] SPC-2 (P4) Every specification optional; custom values can be added and reused
-- [ ] SPC-3 (P4) Readable description generated from the selections
-- [ ] SPC-4 (P4) A manually edited description is never silently overwritten
+- [x] SPC-1 (P4) Finish, colour, track, section, glass type, glass thickness, accessories and box size options
+- [x] SPC-2 (P4) Every specification optional; custom values can be added and reused
+- [x] SPC-3 (P4) Readable description generated from the selections
+- [x] SPC-4 (P4) A manually edited description is never silently overwritten
 - [ ] TPL-1 (P6) Create, edit, duplicate and archive templates, linked to a category
-- [ ] TPL-2 (P4) Apply a template in a quotation without changing the original
+- [x] TPL-2 (P4) Apply a template in a quotation without changing the original
 - [ ] TPL-4 (P6) A template can store a product, pricing method and rate
 - [x] TPL-3 (P2) Preloaded "Standard White Aluminium Sliding Window" template
 
@@ -61,29 +61,29 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 - [x] MEA-2 (P1) Exact decimal arithmetic; each line rounded once
 - [x] MEA-12 (P1) Optional rounding up of sizes, set in Settings and per quotation; actual and billable sizes both kept and shown
 - [x] MEA-3 (P1) Per sq.ft, running foot, piece and fixed amount; **changed:** chosen per product group (D-03)
-- [ ] MEA-4 (P4) Only relevant fields shown; pricing unit shown beside the rate
+- [x] MEA-4 (P4) Only relevant fields shown; pricing unit shown beside the rate
 - [x] MEA-5 (P1) Total sq.ft includes only area-priced items
-- [ ] MEA-6 (P4) Optional location and remarks per row
-- [ ] MEA-7 (P4) Row table with serial, area per unit, total area, rate, amount and actions
-- [ ] MEA-8 (P4) Several product groups, each with several rows and a subtotal
-- [ ] MEA-9 (P4) Add, duplicate, delete and reorder rows
-- [ ] MEA-10 (P4) Add, duplicate, delete, reorder and collapse groups
-- [ ] MEA-11 (P4) Instant updates; table usable on small screens
+- [x] MEA-6 (P4) Optional location and remarks per row
+- [x] MEA-7 (P4) Row table with serial, area per unit, total area, rate, amount and actions
+- [x] MEA-8 (P4) Several product groups, each with several rows and a subtotal
+- [x] MEA-9 (P4) Add, duplicate, delete and reorder rows
+- [x] MEA-10 (P4) Add, duplicate, delete, reorder and collapse groups
+- [x] MEA-11 (P4) Instant updates; table usable on small screens
 
 ## Charges, discount, GST and summary (§18, §19)
 
-- [ ] CHG-1 (P4) Labour, installation, transportation, delivery, dismantling and custom charges
-- [ ] CHG-2 (P4) Each charge can be marked taxable
+- [x] CHG-1 (P4) Labour, installation, transportation, delivery, dismantling and custom charges
+- [x] CHG-2 (P4) Each charge can be marked taxable
 - [x] CHG-3 (P1) Fixed or percentage discount that cannot make the total negative
 - [x] CHG-4 (P1) No GST (default), CGST + SGST, or IGST, with an editable rate
 - [x] CHG-5 (P1) Optional round-off
-- [ ] SUM-1 (P4) Live sticky summary with every applicable line
+- [x] SUM-1 (P4) Live sticky summary with every applicable line
 - [x] SUM-2 (P1) Amount in words with lakh, crore and paise
 
 ## Terms (§26)
 
 - [ ] TRM-1 (P7) Reusable terms list managed in Settings
-- [ ] TRM-2 (P4) Select, edit, reorder and remove terms per quotation
+- [x] TRM-2 (P4) Select, edit, reorder and remove terms per quotation
 - [x] TRM-3 (P2) No terms printed by default; no percentages or warranty periods supplied
 
 ## PDF and printing (§20, §21)
@@ -103,11 +103,11 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 
 ## Quotation actions (§22)
 
-- [ ] ACT-1 (P4) Save Draft, Save Quotation, Cancel
+- [x] ACT-1 (P4) Save Draft, Save Quotation, Cancel
 - [ ] ACT-2 (P5) Preview, Download, Print
 - [ ] ACT-3 (P5) WhatsApp share with honest fallback and a copyable message
 - [ ] ACT-4 (P6) Duplicate, giving a new number and Draft status
-- [ ] ACT-5 (P4) Warning before leaving unsaved work
+- [x] ACT-5 (P4) Warning before leaving unsaved work
 - [ ] ACT-6 (P5) File name from number and customer name
 
 ## All Quotations (§23)
@@ -152,9 +152,9 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 - [x] SEC-1 (P2) Database security policies on every table and file bucket
 - [ ] SEC-2 (P7) Upload type and size checks
 - [x] SEC-3 (P0) No secrets in code; `.env.example` provided
-- [ ] VAL-1 (P4) All validation rules, with clear messages
-- [ ] VAL-2 (P4) Incomplete quotations can be saved as drafts
-- [ ] REL-1 (P4) Unsaved work recovered after a crash or network failure
+- [x] VAL-1 (P4) All validation rules, with clear messages
+- [x] VAL-2 (P4) Incomplete quotations can be saved as drafts
+- [x] REL-1 (P4) Unsaved work recovered after a crash or network failure
 - [x] REL-2 (P2) Double clicks and retries never create duplicates
 - [x] REL-3 (P2) Two people editing the same quotation cannot overwrite each other silently
 
