@@ -1,0 +1,85 @@
+# 9. Security
+
+## What we protect
+
+Customer contact details, business prices, quotation history and the signature image.
+
+Main risks: a stranger reaching the data, a former employee keeping access, staff changing restricted settings, altered prices, leaked keys, and data loss.
+
+## Principle
+
+The database makes every access decision. Hiding a button is only for convenience; the same rule must exist in the database.
+
+## Login
+
+- Supabase Auth with email and password; at least 10 characters
+- **Public sign-up disabled**
+- New logins are inactive employees and can see nothing until an admin activates them
+- Deactivating a person blocks their database and file access at once, even if still logged in
+- Password reset does not reveal whether an email address is registered
+- Reset links work only for the app's own addresses
+
+## Permissions
+
+**Any active user can:**
+
+- View, create, edit, duplicate and archive quotations, and change status
+- View, create, edit and archive customers
+- View products, templates, company details and custom specification options
+- Add custom specification options
+
+**Only admins can:**
+
+- Add or change products, prices and templates
+- Change company details, branding, terms, and quotation or print defaults
+- Change staff roles and access
+- Delete quotations that were never issued
+- Export CSV, back up and restore
+
+**Nobody can:** edit revisions, delete an issued quotation, or remove the last active admin.
+
+An employee can still copy data they are allowed to view; restricting export only prevents easy bulk downloads.
+
+## Database protection
+
+- Row Level Security on every table, with no access for visitors who are not logged in
+- Quotations, revisions and number sequences cannot be written directly, only through the approved functions
+- Functions with raised privileges check the user first, use a fixed search path, and cannot be run by the public
+- Totals are recalculated and the company snapshot is taken by the database, so neither can be faked from the browser
+- Limits on text length, rows and content size prevent oversized records
+
+## Files
+
+- Private storage; only active users can view, only admins can upload
+- PNG or JPEG only, up to 5 MB, checked in the app and by storage rules. SVG is not allowed because it can contain scripts.
+- Random file names; existing files are never overwritten
+
+## App protection
+
+- React displays entered text safely; raw HTML is not used
+- CSV cells starting with `=`, `+`, `-` or `@` are made safe so spreadsheets do not run them as formulas
+- Backups are fully checked before restore
+- Hosting sends security headers, including a Content Security Policy
+- Recovery copies stay in that browser and are cleared after saving or logging out. Logging out with unsaved work shows a warning first.
+
+## Keys
+
+- The browser uses only the project URL and the public (anon/publishable) key. These are designed to be public; database policies provide the protection.
+- **The service role key is never used by this app.** Do not put it in code, `.env`, chat or GitHub.
+- `.env` files are ignored by Git; `.env.example` contains names only.
+
+## Privacy
+
+Only information needed for quotations is stored. No analytics or advertising trackers. Error messages do not include customer data. Backup files contain customer details and must be stored safely.
+
+## Checks before going live
+
+- [ ] Public sign-up is off
+- [ ] Not logged in: no table, function or file is accessible
+- [ ] Inactive user: same result
+- [ ] Employee: every admin-only action is refused when called directly
+- [ ] Direct changes to quotations and revisions are refused
+- [ ] A save with altered totals is refused
+- [ ] No service role key or `.env` in the repository history or built files
+- [ ] Dependency audit reviewed
+- [ ] Admin accounts, Supabase and GitHub use strong passwords; two-step login on Supabase and GitHub
