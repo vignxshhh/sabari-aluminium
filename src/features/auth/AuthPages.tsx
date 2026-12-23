@@ -4,6 +4,7 @@ import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Field, Input } from '@/components/ui/form'
 import { Loading } from '@/components/ui/layout'
+import { passwordProblem } from '@/domain/password'
 import { sendPasswordReset, signIn, updatePassword, useAuth } from './AuthProvider'
 
 export function AuthCard({ title, children }: { title: string; children: ReactNode }) {
@@ -113,6 +114,8 @@ export function ResetPasswordPage() {
   const { busy, error, onSubmit } = useSubmit(async (data) => {
     const password = String(data.get('password'))
     if (password !== data.get('repeat')) throw new Error('The two passwords do not match.')
+    const problem = passwordProblem(password, session?.user.email)
+    if (problem) throw new Error(`${problem}.`)
     await updatePassword(password)
     finishRecovery()
     toast.success('Password changed')
@@ -134,7 +137,7 @@ export function ResetPasswordPage() {
   return (
     <AuthCard title="Choose a new password">
       <form onSubmit={onSubmit} className="space-y-4">
-        <Field label="New password" hint="At least 10 characters">
+        <Field label="New password" hint="At least 10 characters, with letters and numbers">
           {(props) => <Input {...props} name="password" type="password" autoComplete="new-password" minLength={10} required autoFocus />}
         </Field>
         <Field label="Repeat new password">

@@ -55,7 +55,7 @@ When someone leaves, deactivate them the same day.
 
 1. Take a backup.
 2. Run all tests.
-3. Apply new migrations, then deploy the app.
+3. Run `npm run go-live` again to apply new migrations and update the staff function, then deploy the app.
 4. Create and print one test draft.
 
 Migrations are never edited after being applied; changes go in a new one. If a release fails, redeploy the previous version from the host.

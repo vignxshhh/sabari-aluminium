@@ -12,16 +12,16 @@ Built with React, TypeScript, Vite, Tailwind CSS and Supabase (PostgreSQL, login
 ## 1. Set up the database
 
 1. Create a Supabase project. Keep the database password in a password manager.
-2. Open **SQL Editor** and run these files one at a time, in this order:
-   1. `supabase/migrations/20261223000001_schema.sql`
-   2. `supabase/migrations/20261223000002_security.sql`
-   3. `supabase/migrations/20261223000003_functions.sql`
-   4. `supabase/migrations/20261223000004_manage_lists_and_staff.sql`
-   5. `supabase/migrations/20261223000005_data_checks.sql`
-   6. `supabase/seed.sql` (company details, 13 products and one template)
-3. In **Authentication**, turn **off** "Allow new users to sign up", and set the minimum password length to 10.
-4. In **Authentication → URL Configuration**, set the Site URL to the app's address. Add `http://localhost:5173/reset-password` and `https://YOUR-ADDRESS/reset-password` as redirect URLs.
-5. In **Authentication → Users**, add the owner's login. Then run this once in the SQL Editor, with their email:
+2. From this folder, run one command. `PROJECT-REF` is the 20 letters in the project's address, and the second part is the address the app will have:
+
+   ```bash
+   npm install
+   npm run go-live -- PROJECT-REF https://YOUR-APP-ADDRESS
+   ```
+
+   It logs you in to Supabase in the browser, then sets up the database and starting data, the staff function (used to add staff from the app) and the login settings. Supabase shows each change to the login settings and asks before making it. Run the same command again after an update. Add `--dry-run` to see the steps without doing them.
+
+3. In Supabase, open **Authentication → Users** and add the owner's login. Then run this once in the **SQL Editor**, with their email:
 
    ```sql
    update public.profiles
@@ -31,16 +31,27 @@ Built with React, TypeScript, Vite, Tailwind CSS and Supabase (PostgreSQL, login
 
    New logins cannot see anything until they are made active. Everyone else is added in the app, under **Settings → Staff**.
 
-6. **Staff function:** adding staff from the app uses one small server function. Deploy it once from this folder, and again if it changes. `YOUR-PROJECT-REF` is the code in the project's address:
+4. For password-reset emails, connect an email (SMTP) service in Supabase. The built-in one is only for testing.
+5. Fill in `.env` (see the next section), then check the live project:
 
    ```bash
-   npx supabase login
-   npx supabase functions deploy staff --project-ref YOUR-PROJECT-REF
+   npm run check-live -- https://YOUR-APP-ADDRESS
    ```
 
-   Supabase gives the function its keys automatically; there is nothing to copy. Until it is deployed, logins can still be created in the Supabase dashboard and switched on in the app.
+   It changes nothing. It checks that strangers cannot sign up or read data, that the staff function works and that repeated password guesses are blocked. Leave out the address until the app is online. Logging in from the same network may be refused for about five minutes afterwards.
 
-7. For password-reset emails, connect an email (SMTP) service in Supabase. The built-in one is only for testing.
+<details>
+<summary>Setting up by hand instead</summary>
+
+Use this only for a new project, and do not mix it with `go-live`, which would try to create the same tables again.
+
+1. In the **SQL Editor**, run every file in `supabase/migrations` one at a time in name order, then `supabase/seed.sql`.
+2. In **Authentication**, turn **off** "Allow new users to sign up". Set the minimum password length to 10, and require letters and digits.
+3. In **Authentication → Rate Limits**, set sign-ups and sign-ins to 15 per 5 minutes.
+4. In **Authentication → URL Configuration**, set the Site URL to the app's address and add `https://YOUR-APP-ADDRESS/reset-password` as a redirect URL.
+5. Run `npx supabase login`, then `npx supabase functions deploy staff --project-ref PROJECT-REF --no-verify-jwt`. The function checks the login itself.
+
+</details>
 
 ## 2. Run it on a computer
 
@@ -76,6 +87,7 @@ After the first deployment, go through "Checks on the live Supabase project" and
 | `npm run typecheck` | TypeScript |
 | `npm run lint` | Code rules |
 | `npm run build` | Production build |
+| `npm run check-live` | Security settings of the live Supabase project |
 
 ## Folders
 
@@ -88,6 +100,7 @@ src/
   lib/         Supabase client, dates, CSV and small helpers
   pdf/         Quotation PDF
 supabase/      Database migrations, starting data and the staff function
+scripts/       Going live and checking the live project
 tests/         Database and PDF tests
 docs/          Requirements, decisions, business rules, security, operations
 ```

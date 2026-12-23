@@ -75,7 +75,7 @@ Browser checks ran in Chrome on the production build, with the hosting security 
 
 **Passed**
 
-- 184 automated tests: calculations, validation, database, permissions, PDF, CSV and backup
+- 198 automated tests: calculations, validation, database, permissions, PDF, CSV and backup
 - Creating, editing, revising, duplicating, archiving and deleting quotations; filters, sorting and paging
 - Customers, products, templates, dashboard, every Settings section, CSV export
 - A backup of 157 quotations, downloaded from the app and restored into an empty database with every number and total matching

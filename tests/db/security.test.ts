@@ -62,6 +62,15 @@ describe('admin-only actions', () => {
   })
 })
 
+it('a copied login stops working as soon as its session ends', async () => {
+  const other = await createDatabase()
+  await other.save(sampleQuotation())
+  expect(await other.as('admin', 'select id from quotations')).toHaveLength(1)
+  await other.db.exec('delete from auth.sessions')
+  for (const table of ['quotations', 'customers', 'profiles', 'company']) expect(await other.as('admin', `select * from ${table}`)).toEqual([])
+  await expect(other.save(sampleQuotation())).rejects.toThrow('do not have access')
+})
+
 it('only admins remove material options, and a changed login email reaches the staff list', async () => {
   await database.as('employee', `insert into spec_options (list_name, value) values ('colour', 'Bronze')`)
   const remove = `delete from spec_options where value = 'Bronze' returning id`

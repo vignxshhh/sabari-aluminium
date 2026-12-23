@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Dialog } from '@/components/ui/dialog'
 import { Checkbox, Field, Input, Select } from '@/components/ui/form'
 import { ActiveBadge, Card, QueryView, Table, Td, Th } from '@/components/ui/layout'
+import { passwordProblem } from '@/domain/password'
 import { contactFields } from '@/domain/validation'
 import { type Profile, useProfile } from '@/features/auth/AuthProvider'
 import { AppError, supabase, unwrap } from '@/lib/supabase'
@@ -97,7 +98,7 @@ function StaffDialog({ person, onClose }: { person?: Profile; onClose: () => voi
   const problems = {
     name: form.name.trim() ? undefined : 'Enter the name',
     email: email && contactFields.email.safeParse(email).success ? undefined : 'Enter a valid email address',
-    password: (person && !form.password) || form.password.length >= 10 ? undefined : 'Use at least 10 characters',
+    password: person && !form.password ? undefined : passwordProblem(form.password, email),
   }
   const save = useMutation({
     mutationFn: async () => {
@@ -146,7 +147,7 @@ function StaffDialog({ person, onClose }: { person?: Profile; onClose: () => voi
           <Field
             label={person ? 'New password' : 'Password'}
             required={!person}
-            hint={person ? 'Leave blank to keep the current one' : 'At least 10 characters. Tell them in person; they can change it after logging in.'}
+            hint={person ? 'Leave blank to keep the current one' : 'At least 10 characters, with letters and numbers. Tell them in person; they can change it after logging in.'}
             error={submitted ? problems.password : undefined}
           >
             {(control) => <Input {...control} autoComplete="off" spellCheck={false} maxLength={72} value={form.password} onChange={(event) => change({ password: event.target.value })} />}

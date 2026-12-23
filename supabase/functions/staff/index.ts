@@ -1,6 +1,7 @@
 // Creates staff logins, or changes the email or password of one. Admins only.
 // It runs on Supabase because it needs the service role key, which must never reach the browser.
 import { createClient } from 'npm:@supabase/supabase-js@2'
+import { passwordProblem } from '../_shared/password.ts'
 
 const headers = {
   'Access-Control-Allow-Origin': '*',
@@ -33,9 +34,8 @@ Deno.serve(async (request) => {
   const email = text(body?.email).toLowerCase()
   const password = typeof body?.password === 'string' ? body.password : ''
   if (email.length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return reply(400, { error: 'Enter a valid email address.' })
-  if ((password || !id) && (password.length < 10 || new TextEncoder().encode(password).length > 72)) {
-    return reply(400, { error: 'The password must have 10 to 72 characters.' })
-  }
+  const problem = password || !id ? passwordProblem(password, email) : undefined
+  if (problem) return reply(400, { error: `${problem}.` })
   if (id && password && id === person.user.id) return reply(400, { error: 'Use Change password for your own login.' })
 
   const { auth } = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, options)

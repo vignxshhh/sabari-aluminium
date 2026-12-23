@@ -4,6 +4,7 @@ import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Dialog } from '@/components/ui/dialog'
 import { Field, Input } from '@/components/ui/form'
+import { passwordProblem } from '@/domain/password'
 import { signIn, updatePassword, useProfile } from './AuthProvider'
 
 /** Changes your own password. The current one is checked, in case the computer was left logged in. */
@@ -13,7 +14,7 @@ export function PasswordDialog({ onClose }: { onClose: () => void }) {
   const [submitted, setSubmitted] = useState(false)
   const problems = {
     current: values.current ? undefined : 'Enter your current password',
-    next: values.next.length >= 10 ? undefined : 'Use at least 10 characters',
+    next: passwordProblem(values.next, email),
     repeat: values.repeat === values.next ? undefined : 'The two passwords do not match',
   }
   const save = useMutation({

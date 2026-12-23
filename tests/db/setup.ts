@@ -10,6 +10,10 @@ const SUPABASE_STUB = `
   create table auth.users (id uuid primary key, email text, raw_user_meta_data jsonb default '{}');
   create function auth.uid() returns uuid language sql stable as
     $$ select nullif(current_setting('request.jwt.sub', true), '')::uuid $$;
+  -- Each test user has one session, with the same ID as the user.
+  create table auth.sessions (id uuid primary key, user_id uuid, not_after timestamptz);
+  create function auth.jwt() returns jsonb language sql stable as
+    $$ select jsonb_build_object('session_id', current_setting('request.jwt.sub', true)) $$;
   create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
   create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text, name text);
   alter table storage.objects enable row level security;
@@ -39,6 +43,7 @@ export async function createDatabase() {
   await db.exec(`
     insert into auth.users (id, email) values
       ('${USERS.admin}', 'admin@test'), ('${USERS.employee}', 'employee@test'), ('${USERS.inactive}', 'inactive@test');
+    insert into auth.sessions (id, user_id) select id, id from auth.users;
     update public.profiles set role = 'admin', is_active = true where id = '${USERS.admin}';
     update public.profiles set is_active = true where id = '${USERS.employee}';
   `)

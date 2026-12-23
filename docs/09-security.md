@@ -12,7 +12,9 @@ The database makes every access decision. Hiding a button is only for convenienc
 
 ## Login
 
-- Supabase Auth with email and password; at least 10 characters
+- Supabase Auth with email and password; at least 10 characters with letters and numbers. Easily guessed ones, such as the person's own email name or `sabari2026`, are refused.
+- Repeated guessing is blocked per network by Supabase. `npm run go-live` sets the limit and `npm run check-live` proves it works. The local copy has no such limit.
+- Logging out, changing a password or removing a login takes effect at once. The database checks that the login session still exists on every request, so a copied token stops working too.
 - **Public sign-up disabled**
 - New logins are inactive employees and can see nothing until an admin activates them
 - Deactivating a person blocks their database and file access at once, even if still logged in
@@ -74,11 +76,6 @@ An employee can still copy data they are allowed to view; restricting export onl
 ## Privacy
 
 Only information needed for quotations is stored. No analytics or advertising trackers. Error messages do not include customer data. Backup files contain customer details and must be stored safely.
-
-## Known limits
-
-- After logging out, a login token that someone had already copied keeps working for up to an hour. Deactivating the person stops it at once.
-- Repeated password guessing is limited by Supabase itself. The local copy does not apply that limit, so check Authentication → Rate Limits on the live project.
 
 ## Attack tests (23/12/2026)
 
