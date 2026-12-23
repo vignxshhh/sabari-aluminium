@@ -203,7 +203,7 @@ export function QuotationForm({ start, company, draftSlot }: QuotationFormProps)
       </PageHeader>
       <form
         id="quotation-form"
-        className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_20rem]"
+        className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-6"
         onSubmit={(event) => event.preventDefault()}
         // Enter in a text box must not press an unrelated button.
         onKeyDown={(event) => {
@@ -212,7 +212,7 @@ export function QuotationForm({ start, company, draftSlot }: QuotationFormProps)
       >
         <div className="min-w-0 space-y-5" inert={saving !== null}>
           {base.isRevision && (
-            <p role="status" className="rounded-lg bg-sky-50 px-4 py-3 text-sky-900">
+            <p role="status" className="rounded-lg bg-info-soft px-4 py-3 text-info-strong">
               This quotation was already issued. Saving keeps the issued version in its history and creates a new revision.
             </p>
           )}
@@ -240,13 +240,13 @@ export function QuotationForm({ start, company, draftSlot }: QuotationFormProps)
             />
           ))}
           {errors.groups && (
-            <p role="alert" className="text-danger">
+            <p role="alert" className="text-destructive">
               {errors.groups}
             </p>
           )}
           <Button
             variant="outline"
-            className="w-full"
+            className="h-12 w-full"
             onClick={() => changeGroups((groups) => [...groups, newGroup({ pricingMethod: company.default_pricing_method })])}
           >
             <Plus /> Add another product
@@ -262,14 +262,14 @@ export function QuotationForm({ start, company, draftSlot }: QuotationFormProps)
           />
           <TermsSection terms={content.terms} saved={company.terms} onChange={change} />
         </div>
-        <div className="xl:sticky xl:top-20">
+        <div className="xl:sticky xl:top-22">
           <SummaryCard
             content={content}
             result={result}
             actions={
               <>
                 {problem && (
-                  <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-danger">
+                  <p role="alert" className="rounded-lg bg-danger-soft px-3 py-2 text-destructive">
                     {problem}
                   </p>
                 )}
@@ -284,13 +284,16 @@ export function QuotationForm({ start, company, draftSlot }: QuotationFormProps)
                     <Eye /> Preview
                   </Button>
                 </div>
-                <p className="text-center text-xs text-muted">Download, print and share open after saving.</p>
+                <p className="text-center text-xs text-muted-foreground">Download, print and share open after saving.</p>
               </>
             }
           />
         </div>
-        <div className="sticky bottom-0 z-10 -mx-4 flex items-center justify-between gap-3 border-t bg-white px-4 py-3 xl:hidden">
-          <span className="text-lg font-bold text-primary tabular-nums">{formatINR(result.grandTotal)}</span>
+        <div className="sticky bottom-0 z-10 -mx-4 flex items-center justify-between gap-3 border-t bg-card px-4 py-3 shadow-popover xl:hidden">
+          <span>
+            <span className="block text-xs text-muted-foreground">Grand total</span>
+            <span className="text-lg leading-tight font-semibold tabular-nums">{formatINR(result.grandTotal)}</span>
+          </span>
           <Button loading={saving === 'save'} disabled={!!saving} onClick={() => submit('save')}>
             Save quotation
           </Button>

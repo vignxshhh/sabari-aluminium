@@ -1,12 +1,14 @@
 import { ArrowDown, ArrowUp, Copy, Trash2 } from 'lucide-react'
 import { type KeyboardEvent, memo, type ReactNode } from 'react'
+import { Elevation } from '@/components/Elevation'
 import { NumberInput } from '@/components/NumberInput'
 import { Input } from '@/components/ui/form'
 import { ActionMenu } from '@/components/ui/menu'
 import { calculateRow } from '@/domain/calculations'
 import { formatINR, formatNumber } from '@/domain/currency'
-import { formatFeetInches, normaliseFeetInches } from '@/domain/measurements'
+import { formatFeetInches, normaliseFeetInches, toInches } from '@/domain/measurements'
 import { PRICING } from '@/domain/options'
+import type { ElevationKind } from '@/domain/elevation'
 import type { PricingMethod, QuotationRow } from '@/domain/types'
 import { cn } from '@/lib/cn'
 import { useErrors } from './errors'
@@ -18,6 +20,10 @@ interface RowEditorProps {
   index: number
   path: string
   method: PricingMethod
+  kind: ElevationKind
+  track: string
+  /** The longest side among this product's rows, in inches. */
+  largest: number
   roundingInches: string
   isLast: boolean
   autoFocus: boolean
@@ -29,18 +35,19 @@ interface RowEditorProps {
 
 /** Column widths shared by the heading and the rows on wider screens. */
 export const ROW_GRID: Record<PricingMethod, string> = {
-  sqft: 'md:grid-cols-[1.5rem_9rem_9rem_4rem_6.5rem_1fr_2.25rem]',
+  sqft: 'md:grid-cols-[4.5rem_7.75rem_7.75rem_3.75rem_5.25rem_1fr_2.25rem]',
   rft: 'md:grid-cols-[1.5rem_9rem_4rem_6.5rem_1fr_2.25rem]',
   piece: 'md:grid-cols-[1.5rem_5rem_7rem_1fr_2.25rem]',
   fixed: 'md:grid-cols-[1.5rem_9rem_1fr_2.25rem]',
 }
 
 export const RowEditor = memo(function RowEditor(props: RowEditorProps) {
-  const { row, index, path, method, roundingInches, isLast, autoFocus, onChange, onAction, onAddRow } = props
+  const { row, index, path, method, kind, track, largest, roundingInches, isLast, autoFocus, onChange, onAction, onAddRow } = props
   const errors = useErrors()
   const result = calculateRow(row, method, roundingInches)
   const change = (values: Partial<QuotationRow>) => onChange(row.id, values)
   const serial = index + 1
+  const indent = method === 'sqft' ? 'md:pl-[5.25rem]' : 'md:pl-9'
   const messages = [
     ...new Set(Object.entries(errors).filter(([key]) => key.startsWith(`${path}.`)).map(([, message]) => message)),
   ]
@@ -71,6 +78,16 @@ export const RowEditor = memo(function RowEditor(props: RowEditorProps) {
       </div>
     </Cell>
   )
+  const drawing = (box: number) => (
+    <Elevation
+      kind={kind}
+      track={track}
+      widthIn={toInches(row.widthFt, row.widthIn).toNumber()}
+      heightIn={toInches(row.heightFt, row.heightIn).toNumber()}
+      largest={largest}
+      box={box}
+    />
+  )
   // Enter moves to the next row, or adds one after the last.
   const onLastFieldKey = (event: KeyboardEvent) => {
     if (event.key !== 'Enter') return
@@ -80,11 +97,15 @@ export const RowEditor = memo(function RowEditor(props: RowEditorProps) {
   }
 
   return (
-    <li className="border-b py-3 last:border-b-0">
+    <li className="relative border-b px-2 py-3.5 last:border-b-0">
+      {method === 'sqft' && <div className="absolute top-3.5 left-2 hidden h-[72px] w-16 items-center justify-center md:flex">{drawing(60)}</div>}
       <div className={cn('grid grid-cols-2 items-center gap-x-3 gap-y-2', ROW_GRID[method])}>
-        <span className="text-muted max-md:font-medium">
-          <span className="md:hidden">Item </span>
-          {serial}
+        <span className="text-muted-foreground max-md:font-medium">
+          <span className="flex min-h-9 items-center gap-3 md:hidden">
+            Item {serial}
+            {method === 'sqft' && drawing(36)}
+          </span>
+          <span className={cn('max-md:hidden', method === 'sqft' && 'sr-only')}>{serial}</span>
         </span>
         {method === 'sqft' && (
           <>
@@ -102,7 +123,7 @@ export const RowEditor = memo(function RowEditor(props: RowEditorProps) {
           </>
         )}
         <Cell label="Amount">
-          <output className="block text-right font-semibold tabular-nums">{formatINR(result.amount)}</output>
+          <output className="block text-right text-base font-semibold tabular-nums max-md:flex max-md:h-10 max-md:items-center max-md:justify-end md:text-sm">{formatINR(result.amount)}</output>
         </Cell>
         <div className="max-md:col-start-2 max-md:row-start-1 max-md:justify-self-end">
           <ActionMenu
@@ -116,7 +137,7 @@ export const RowEditor = memo(function RowEditor(props: RowEditorProps) {
           />
         </div>
       </div>
-      <div className="mt-2 grid items-center gap-2 md:grid-cols-[1fr_1fr_auto] md:pl-9">
+      <div className={cn('mt-2 grid items-center gap-2 md:grid-cols-[1fr_1fr_auto]', indent)}>
         <Input
           aria-label={`Location, row ${serial}`}
           placeholder="Location or room (optional)"
@@ -132,18 +153,18 @@ export const RowEditor = memo(function RowEditor(props: RowEditorProps) {
           onChange={(event) => change({ remarks: event.target.value })}
         />
         {method === 'sqft' && (
-          <p className="text-right text-[13px] text-muted tabular-nums">
+          <p className="text-right text-[13px] text-muted-foreground tabular-nums">
             {formatNumber(result.areaPerUnit)} × {row.quantity || 0} = <strong>{formatNumber(result.totalArea)} sq.ft</strong>
           </p>
         )}
         {method === 'rft' && (
-          <p className="text-right text-[13px] text-muted tabular-nums">
+          <p className="text-right text-[13px] text-muted-foreground tabular-nums">
             <strong>{formatNumber(result.totalLength)} r.ft</strong>
           </p>
         )}
       </div>
       {result.rounded && (
-        <p className="mt-1 text-[13px] text-warning md:pl-9">
+        <p className={cn('mt-1 text-[13px] text-warning', indent)}>
           Billed as{' '}
           {method === 'sqft'
             ? `${formatFeetInches(result.widthIn)} × ${formatFeetInches(result.heightIn)}`
@@ -152,7 +173,7 @@ export const RowEditor = memo(function RowEditor(props: RowEditorProps) {
         </p>
       )}
       {messages.length > 0 && (
-        <p role="alert" className="mt-1 text-[13px] text-danger md:pl-9">
+        <p role="alert" className={cn('mt-1 text-[13px] text-destructive', indent)}>
           {messages.join('. ')}
         </p>
       )}
@@ -163,7 +184,7 @@ export const RowEditor = memo(function RowEditor(props: RowEditorProps) {
 /** Shows its label on phones only; wider screens use the column headings. */
 const Cell = ({ label, children }: { label: string; children: ReactNode }) => (
   <div>
-    <span className="mb-1 block text-xs text-muted md:hidden" aria-hidden>
+    <span className="mb-1 block text-xs text-muted-foreground md:hidden" aria-hidden>
       {label}
     </span>
     {children}

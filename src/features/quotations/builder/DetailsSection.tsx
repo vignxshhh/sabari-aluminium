@@ -28,7 +28,7 @@ export const DetailsSection = memo(function DetailsSection({ number, status, onS
     <Card title="Quotation details">
       <div className="grid gap-4 sm:grid-cols-3">
         <Field label="Quotation number">
-          {(props) => <Input {...props} readOnly className="bg-slate-50" value={number ?? 'Assigned on save'} />}
+          {(props) => <Input {...props} readOnly value={number ?? 'Assigned on save'} />}
         </Field>
         {input('quotationDate', 'Date', 'date')}
         <Field label="Status">
@@ -49,7 +49,7 @@ export const DetailsSection = memo(function DetailsSection({ number, status, onS
         summary={
           <>
             Validity, project and reference
-            <span className="ml-2 font-normal text-muted">{details.projectName}</span>
+            <span className="ml-2 font-normal text-muted-foreground">{details.projectName}</span>
           </>
         }
       >

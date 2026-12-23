@@ -1,5 +1,5 @@
 import { NumberInput } from '@/components/NumberInput'
-import { Checkbox, Field, Input, Select } from '@/components/ui/form'
+import { Field, Input, Select, Switch } from '@/components/ui/form'
 import type { Company } from '@/domain/company'
 import { GST_LABELS, PRICING } from '@/domain/options'
 import type { GstMode, PricingMethod } from '@/domain/types'
@@ -79,8 +79,8 @@ export function DefaultsTab({ company }: { company: Company }) {
             {(control) => <NumberInput {...control} whole maxLength={1} value={values.padding} onValue={(padding) => change({ padding })} />}
           </Field>
         </div>
-        <p className="mt-2 text-muted">
-          Example: <strong className="text-ink">{exampleNumber(values.prefix, values.reset, Number(values.padding) || 1)}</strong>. Numbers already given never change.
+        <p className="mt-2 text-muted-foreground">
+          Example: <strong className="text-foreground">{exampleNumber(values.prefix, values.reset, Number(values.padding) || 1)}</strong>. Numbers already given never change.
         </p>
       </fieldset>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -122,7 +122,7 @@ export function DefaultsTab({ company }: { company: Company }) {
           {(control) => <NumberInput {...control} value={values.gstRate} onValue={(gstRate) => change({ gstRate })} />}
         </Field>
       </div>
-      <Checkbox label="Round the grand total to the nearest rupee" checked={values.roundOff} onChange={(event) => change({ roundOff: event.target.checked })} />
+      <Switch label="Round the grand total to the nearest rupee" checked={values.roundOff} onChange={(event) => change({ roundOff: event.target.checked })} />
     </SettingsCard>
   )
 }

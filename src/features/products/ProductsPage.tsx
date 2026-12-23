@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { PageHeader } from '@/app/AppLayout'
+import { ProductDrawing } from '@/components/Elevation'
 import { Button } from '@/components/ui/button'
 import { Select } from '@/components/ui/form'
 import { ActiveBadge, EmptyState, QueryView, SearchInput, Table, Td, Th } from '@/components/ui/layout'
@@ -41,8 +42,8 @@ export function ProductsPage() {
           </Button>
         )}
       </PageHeader>
-      <section className="rounded-xl border bg-white shadow-xs">
-        <div className="flex flex-wrap gap-3 border-b p-4">
+      <section className="surface">
+        <div className="flex flex-wrap gap-3 p-4 sm:px-6">
           <SearchInput aria-label="Search products" placeholder="Search products" className="min-w-56 flex-1" value={search} onChange={(event) => setSearch(event.target.value)} />
           <Select aria-label="Category" className="w-56" value={category} onChange={(event) => setCategory(event.target.value)}>
             <option value="">All categories</option>
@@ -84,25 +85,31 @@ export function ProductsPage() {
                 </thead>
                 <tbody>
                   {rows.map((product) => (
-                    <tr key={product.id} className="hover:bg-slate-50">
+                    <tr key={product.id} className="transition-colors hover:bg-muted">
                       <Td>
                         <div className="flex items-center gap-3">
-                          {product.image_path && <Thumbnail path={product.image_path} />}
+                          {product.image_path ? (
+                            <Thumbnail path={product.image_path} />
+                          ) : (
+                            <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-muted">
+                              <ProductDrawing name={`${product.product_name} ${product.category}`} />
+                            </span>
+                          )}
                           <div>
-                            <p className="font-medium">{product.product_name}</p>
-                            {product.category !== product.product_name && <p className="text-[13px] text-muted">{product.category}</p>}
+                            <p className="font-semibold">{product.product_name}</p>
+                            {product.category !== product.product_name && <p className="text-[13px] text-muted-foreground">{product.category}</p>}
                           </div>
                         </div>
                       </Td>
-                      <Td className="max-w-96 truncate text-muted max-lg:hidden">{product.description}</Td>
+                      <Td className="max-w-96 truncate text-muted-foreground max-lg:hidden">{product.description}</Td>
                       <Td className="text-right whitespace-nowrap tabular-nums">
-                        {product.default_rate === null ? <span className="text-muted">Not set</span> : formatINR(product.default_rate)}
-                        <span className="block text-[13px] text-muted">{PRICING[product.pricing_method].label}</span>
+                        {product.default_rate === null ? <span className="text-muted-foreground">Not set</span> : formatINR(product.default_rate)}
+                        <span className="block text-[13px] text-muted-foreground">{PRICING[product.pricing_method].label}</span>
                       </Td>
                       <Td className="max-sm:hidden">
                         <ActiveBadge active={product.is_active} />
                       </Td>
-                      <Td className="whitespace-nowrap text-muted max-md:hidden" title={`Added ${formatDate(product.created_at)}`}>
+                      <Td className="whitespace-nowrap text-muted-foreground max-md:hidden" title={`Added ${formatDate(product.created_at)}`}>
                         {formatDate(product.updated_at)}
                       </Td>
                       {isAdmin && (
@@ -134,5 +141,5 @@ export function ProductsPage() {
 
 function Thumbnail({ path }: { path: string }) {
   const image = useQuery(assetQuery(path))
-  return image.data ? <img src={image.data} alt="" className="size-10 rounded border object-cover" /> : <span className="size-10 rounded border bg-slate-50" />
+  return image.data ? <img src={image.data} alt="" className="size-11 shrink-0 rounded-lg border object-cover" /> : <span className="size-11 shrink-0 rounded-lg border bg-muted" />
 }

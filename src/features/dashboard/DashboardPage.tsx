@@ -1,17 +1,20 @@
 import { useQuery } from '@tanstack/react-query'
-import { Files, PackagePlus, UserPlus } from 'lucide-react'
+import { ChevronRight, FileText, PackagePlus, UserPlus } from 'lucide-react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CreateQuotationLink, PageHeader } from '@/app/AppLayout'
 import { buttonStyles } from '@/components/ui/button'
-import { Card, EmptyState, QueryView, StatusBadge } from '@/components/ui/layout'
+import { Card, EmptyState, QueryView, Skeleton, STATUS_DOTS } from '@/components/ui/layout'
+import { Segmented } from '@/components/ui/segmented'
 import { formatINR } from '@/domain/currency'
 import { STATUS_LABELS } from '@/domain/options'
 import type { QuotationStatus } from '@/domain/types'
 import { useIsAdmin } from '@/features/auth/AuthProvider'
 import { useQuotationList } from '@/features/quotations/api'
 import { QuotationTable } from '@/features/quotations/list/QuotationTable'
+import { cn } from '@/lib/cn'
 import { supabase, unwrap } from '@/lib/supabase'
-import { BarList, ColumnChart } from './charts'
+import { ColumnChart, ShareBar } from './charts'
 
 interface Stats {
   total: number
@@ -30,16 +33,17 @@ export function DashboardPage() {
   return (
     <>
       <PageHeader title="Dashboard">
+        <QuickActions className="max-lg:hidden" />
         <CreateQuotationLink />
       </PageHeader>
-      <QuickActions />
-      <QueryView query={stats}>
+      <QuickActions className="mb-4 lg:hidden" />
+      <QueryView query={stats} loading={<DashboardSkeleton />}>
         {(data) =>
           data.total || data.customers ? (
             <Overview stats={data} />
           ) : (
             <Card>
-              <EmptyState title="Welcome to Sabari Aluminium" action={<CreateQuotationLink />}>
+              <EmptyState icon={FileText} title="Welcome to Sabari Aluminium" action={<CreateQuotationLink />}>
                 Create your first quotation. Your totals, charts and recent quotations will appear here.
               </EmptyState>
             </Card>
@@ -50,14 +54,11 @@ export function DashboardPage() {
   )
 }
 
-function QuickActions() {
+function QuickActions({ className }: { className: string }) {
   const isAdmin = useIsAdmin()
   const style = buttonStyles({ variant: 'outline' })
   return (
-    <nav aria-label="Quick actions" className="mb-5 flex flex-wrap gap-2">
-      <Link to="/quotations" className={style}>
-        <Files /> View all quotations
-      </Link>
+    <nav aria-label="Quick actions" className={cn('flex flex-wrap gap-2', className)}>
       <Link to="/customers?add=1" className={style}>
         <UserPlus /> Add customer
       </Link>
@@ -70,55 +71,86 @@ function QuickActions() {
   )
 }
 
+const GRID = 'grid gap-5 xl:grid-cols-[minmax(0,1fr)_21rem]'
+
+const DashboardSkeleton = () => (
+  <div role="status" className={GRID}>
+    <span className="sr-only">Loading…</span>
+    <Skeleton className="h-[26rem] rounded-xl" />
+    <Skeleton className="h-[26rem] rounded-xl" />
+  </div>
+)
+
+const ORDER: QuotationStatus[] = ['draft', 'sent', 'accepted', 'expired', 'rejected', 'cancelled']
+
 function Overview({ stats }: { stats: Stats }) {
-  const { byStatus } = stats
-  const cards = [
-    { label: 'Total quotations', value: stats.total, to: '/quotations' },
-    { label: 'Draft', value: byStatus.draft ?? 0, to: '/quotations?status=draft' },
-    { label: 'Sent, awaiting reply', value: byStatus.sent ?? 0, to: '/quotations?status=sent' },
-    { label: 'Accepted', value: byStatus.accepted ?? 0, to: '/quotations?status=accepted' },
-    { label: 'Rejected', value: byStatus.rejected ?? 0, to: '/quotations?status=rejected' },
-    { label: 'Total quoted value', value: formatINR(stats.totalValue), to: '/quotations', hint: 'Without drafts and cancelled' },
-    { label: 'Accepted value', value: formatINR(stats.acceptedValue), to: '/quotations?status=accepted' },
-    { label: 'Customers', value: stats.customers, to: '/customers' },
-  ]
+  const [measure, setMeasure] = useState<'value' | 'count'>('value')
   const months = stats.monthly.map(({ month, count, value }) => {
     const date = new Date(`${month}-01T00:00:00Z`)
     const name = (options: Intl.DateTimeFormatOptions) => date.toLocaleDateString('en-GB', { ...options, timeZone: 'UTC' })
-    return { label: name({ month: 'short' }), title: name({ month: 'long', year: 'numeric' }), count, value }
+    const number = `${count} quotation${count === 1 ? '' : 's'}`
+    return {
+      label: name({ month: 'short' }).slice(0, 3),
+      title: name({ month: 'long', year: 'numeric' }),
+      ...(measure === 'value'
+        ? { value: Number(value), text: formatINR(value), detail: number }
+        : { value: count, text: number, detail: `${formatINR(value)} quoted` }),
+    }
   })
   return (
     <div className="space-y-5">
-      <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        {cards.map((card) => (
-          <li key={card.label}>
-            <Link to={card.to} className="block h-full rounded-xl border bg-white p-4 shadow-xs hover:border-secondary">
-              <span className="block text-[13px] text-muted">{card.label}</span>
-              <span className="mt-1 block text-[15px] font-bold wrap-anywhere text-primary tabular-nums sm:text-xl">{card.value}</span>
-              {card.hint && <span className="block text-xs text-muted">{card.hint}</span>}
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <div className="grid gap-5 lg:grid-cols-2 2xl:grid-cols-3">
-        <Card title="Quotations per month">
-          <ColumnChart caption="Quotations per month" columns={months.map((month) => ({ ...month, value: month.count, text: String(month.count) }))} />
+      <div className={GRID}>
+        <Card className="min-w-0">
+          <div className="mb-8 flex flex-wrap items-start justify-between gap-x-10 gap-y-4 pt-1">
+            <dl className="flex flex-wrap gap-x-10 gap-y-3">
+              <div>
+                <dt className="text-muted-foreground">Total quoted value</dt>
+                <dd className="mt-0.5 text-[28px] leading-tight font-semibold tracking-tight tabular-nums">{formatINR(stats.totalValue)}</dd>
+                <dd className="mt-0.5 text-[13px] text-muted-foreground">Without drafts and cancelled</dd>
+              </div>
+              <div>
+                <dt className="text-muted-foreground">Accepted value</dt>
+                <dd className="mt-0.5 text-[28px] leading-tight font-semibold tracking-tight tabular-nums">
+                  <Link to="/quotations?status=accepted" className="hover:text-brand">
+                    {formatINR(stats.acceptedValue)}
+                  </Link>
+                </dd>
+              </div>
+            </dl>
+            <Segmented
+              label="Show per month"
+              value={measure}
+              onChange={setMeasure}
+              options={[
+                { value: 'value', label: 'Value' },
+                { value: 'count', label: 'Quotations' },
+              ]}
+            />
+          </div>
+          <ColumnChart caption={measure === 'value' ? 'Quoted value per month' : 'Quotations per month'} prefix={measure === 'value' ? '₹' : ''} columns={months} />
         </Card>
-        <Card title="Quoted value per month">
-          <ColumnChart
-            caption="Quoted value per month, without drafts and cancelled"
-            columns={months.map((month) => ({ ...month, value: Number(month.value), text: formatINR(month.value) }))}
-          />
-        </Card>
-        <Card title="Quotations by status" className="lg:max-2xl:col-span-2">
-          <BarList
+        <Card className="flex flex-col">
+          <div className="mb-5 pt-1">
+            <h2 className="text-muted-foreground">Total quotations</h2>
+            <p className="mt-0.5 text-[28px] leading-tight font-semibold tracking-tight tabular-nums">{stats.total}</p>
+          </div>
+          <ShareBar
             caption="Quotations by status"
-            bars={(Object.keys(STATUS_LABELS) as QuotationStatus[]).map((status) => ({
-              key: status,
-              label: <StatusBadge status={status} />,
-              value: byStatus[status] ?? 0,
-            }))}
+            shares={ORDER.map((status) => ({ key: status, label: status === 'sent' ? 'Sent, awaiting reply' : STATUS_LABELS[status], value: stats.byStatus[status] ?? 0, color: STATUS_DOTS[status] }))}
+            renderRow={(share, percent) => (
+              <Link to={`/quotations?status=${share.key}`} className="-mx-2 flex items-center gap-2.5 rounded-lg px-2 py-2 transition-colors hover:bg-muted">
+                <span className={cn('size-2.5 rounded-full', share.color)} aria-hidden />
+                <span className="flex-1">{share.label}</span>
+                <span className="font-semibold tabular-nums">{share.value}</span>
+                <span className="w-14 text-right text-[13px] text-muted-foreground tabular-nums">{percent}</span>
+              </Link>
+            )}
           />
+          <Link to="/customers" className="-mx-2 mt-3 flex items-center gap-2 rounded-lg border-t px-2 pt-3.5 pb-1 hover:text-brand">
+            <span className="flex-1">Customers</span>
+            <span className="font-semibold tabular-nums">{stats.customers}</span>
+            <ChevronRight className="size-4 text-muted-foreground" aria-hidden />
+          </Link>
         </Card>
       </div>
       <Recent />
@@ -131,11 +163,18 @@ function Recent() {
     search: '', status: '', from: '', to: '', min: '', max: '', archived: false, sort: 'updated_at', ascending: false, page: 1,
   })
   return (
-    <section className="rounded-xl border bg-white shadow-xs">
-      <h2 className="border-b px-5 py-4 font-semibold">Recent quotations</h2>
+    <Card
+      flush
+      title="Recent quotations"
+      action={
+        <Link to="/quotations" className={buttonStyles({ variant: 'ghost', size: 'sm', className: 'text-brand' })}>
+          View all quotations
+        </Link>
+      }
+    >
       <QueryView query={recent}>
-        {({ rows }) => (rows.length ? <QuotationTable rows={rows.slice(0, 8)} /> : <EmptyState title="No quotations yet" />)}
+        {({ rows }) => (rows.length ? <QuotationTable rows={rows.slice(0, 8)} /> : <EmptyState icon={FileText} title="No quotations yet" />)}
       </QueryView>
-    </section>
+    </Card>
   )
 }

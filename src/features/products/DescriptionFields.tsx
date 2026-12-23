@@ -24,7 +24,7 @@ export function DescriptionFields({ specifications, description, onChange }: Val
         {(props) => <Textarea {...props} value={description} onChange={(event) => onChange({ specifications, description: event.target.value })} />}
       </Field>
       {edited && generated && (
-        <Button variant="ghost" size="sm" className="-mt-2 text-secondary" onClick={() => onChange({ specifications, description: generated })}>
+        <Button variant="ghost" size="sm" className="-mt-2 text-brand" onClick={() => onChange({ specifications, description: generated })}>
           <RefreshCw /> Regenerate from specifications
         </Button>
       )}

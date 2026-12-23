@@ -19,7 +19,7 @@ export function DataTab() {
   return (
     <div className="grid items-start gap-5 lg:grid-cols-2">
       <Card title="Export to a spreadsheet">
-        <p className="mb-4 text-muted">CSV files open in Excel and Google Sheets. They contain customer details, so store them safely.</p>
+        <p className="mb-4 text-muted-foreground">CSV files open in Excel and Google Sheets. They contain customer details, so store them safely.</p>
         <div className="flex flex-wrap gap-2">
           {(Object.keys(EXPORTS) as (keyof typeof EXPORTS)[]).map((name) => (
             <Button key={name} variant="outline" loading={exportCsv.isPending && exportCsv.variables === name} disabled={exportCsv.isPending} onClick={() => exportCsv.mutate(name)}>
@@ -29,7 +29,7 @@ export function DataTab() {
         </div>
       </Card>
       <Card title="Backup">
-        <p className="mb-4 text-muted">
+        <p className="mb-4 text-muted-foreground">
           Contains all quotations with their history, customers, products, templates and settings. It does not contain logins or uploaded images. Download one every week and keep a copy
           away from this computer.
         </p>

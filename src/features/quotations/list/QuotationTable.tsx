@@ -27,10 +27,10 @@ export function QuotationTable({ rows, sorting, hideCustomer }: { rows: Quotatio
       <thead>
         <tr>
           <Heading sorting={sorting} column="quotation_number">Number</Heading>
-          {!hideCustomer && <Heading sorting={sorting} column="customer_name">Customer</Heading>}
+          {!hideCustomer && <Heading sorting={sorting} column="customer_name" className="max-sm:hidden">Customer</Heading>}
           <Th className="max-lg:hidden">Project</Th>
           <Heading sorting={sorting} column="quotation_date" className="max-sm:hidden">Date</Heading>
-          <Heading sorting={sorting} column="grand_total" className="text-right">Amount</Heading>
+          <Heading sorting={sorting} column="grand_total" className="text-right max-sm:px-1">Amount</Heading>
           <Th className="max-sm:hidden">Status</Th>
           <Heading sorting={sorting} column="updated_at" className="max-xl:hidden">Last updated</Heading>
           <Th className="w-12">
@@ -42,24 +42,25 @@ export function QuotationTable({ rows, sorting, hideCustomer }: { rows: Quotatio
         {rows.map((row) => {
           const page = `/quotations/${row.id}`
           return (
-            <tr key={row.id} className="hover:bg-slate-50">
-              <Td className="whitespace-nowrap max-sm:px-3">
-                <Link to={page} className="font-medium text-secondary underline-offset-2 hover:underline">
+            <tr key={row.id} className="transition-colors last:[&>td]:border-b-0 hover:bg-muted">
+              <Td className="whitespace-nowrap max-sm:pr-2">
+                <Link to={page} className="font-semibold text-brand tabular-nums underline-offset-2 hover:underline">
                   {row.quotation_number}
                 </Link>
-                {row.revision_number > 0 && <span className="ml-1 text-xs text-muted">Rev. {row.revision_number}</span>}
+                {row.revision_number > 0 && <span className="ml-1 text-xs text-muted-foreground">Rev. {row.revision_number}</span>}
+                {!hideCustomer && <span className="block max-w-44 truncate sm:hidden">{row.customer_name || 'No name yet'}</span>}
                 <span className="mt-1 block sm:hidden">
                   <StatusBadge status={row.status} />
                 </span>
               </Td>
-              {!hideCustomer && <Td className="max-w-56 truncate max-sm:max-w-28 max-sm:px-2">{row.customer_name || <span className="text-muted">No name yet</span>}</Td>}
+              {!hideCustomer && <Td className="max-w-56 truncate max-sm:hidden">{row.customer_name || <span className="text-muted-foreground">No name yet</span>}</Td>}
               <Td className="max-w-48 truncate max-lg:hidden">{row.project_name}</Td>
               <Td className="whitespace-nowrap max-sm:hidden">{formatDate(row.quotation_date)}</Td>
-              <Td className="text-right font-medium whitespace-nowrap tabular-nums max-sm:px-2">{formatINR(row.grand_total)}</Td>
+              <Td className="text-right font-semibold whitespace-nowrap tabular-nums max-sm:px-1">{formatINR(row.grand_total)}</Td>
               <Td className="max-sm:hidden">
                 <StatusBadge status={row.status} />
               </Td>
-              <Td className="whitespace-nowrap text-muted max-xl:hidden">{formatDateTime(row.updated_at)}</Td>
+              <Td className="whitespace-nowrap text-muted-foreground max-xl:hidden">{formatDateTime(row.updated_at)}</Td>
               <Td className="py-1 max-sm:px-1">
                 <ActionMenu
                   label={`Actions for ${row.quotation_number}`}
@@ -85,8 +86,8 @@ function Heading({ sorting, column, className, children }: { sorting?: Sorting; 
   if (!sorting) return <Th className={className}>{children}</Th>
   const active = sorting.column === column
   return (
-    <Th className={cn('max-sm:px-2', className)} aria-sort={active ? (sorting.ascending ? 'ascending' : 'descending') : undefined}>
-      <button type="button" className="inline-flex items-center gap-1 hover:text-ink" onClick={() => sorting.onSort(column)}>
+    <Th className={cn('max-sm:px-2 max-sm:first:pl-4', className)} aria-sort={active ? (sorting.ascending ? 'ascending' : 'descending') : undefined}>
+      <button type="button" className="inline-flex items-center gap-1 hover:text-foreground" onClick={() => sorting.onSort(column)}>
         {children}
         {active && (sorting.ascending ? <ArrowUp className="size-3.5" aria-hidden /> : <ArrowDown className="size-3.5" aria-hidden />)}
       </button>

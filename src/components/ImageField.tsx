@@ -21,7 +21,7 @@ export function ImageField({ label, hint, folder, path, onChange }: ImageFieldPr
     <div>
       <p className="mb-1 text-[13px] font-medium">{label}</p>
       <div className="flex flex-wrap items-center gap-3">
-        <div className="grid h-24 w-36 place-items-center overflow-hidden rounded-lg border border-dashed bg-slate-50 p-1 text-xs text-muted">
+        <div className="grid h-24 w-36 place-items-center overflow-hidden rounded-lg border border-dashed bg-muted p-1 text-xs text-muted-foreground">
           {image.data && path ? <img src={image.data} alt={label} className="max-h-full max-w-full object-contain" /> : path && !image.error ? 'Loading…' : image.error ? 'Could not load' : 'No image'}
         </div>
         <div className="flex flex-wrap gap-2">
@@ -47,7 +47,7 @@ export function ImageField({ label, hint, folder, path, onChange }: ImageFieldPr
           )}
         </div>
       </div>
-      <p className="mt-1 text-[13px] text-muted">{hint ?? 'PNG or JPEG, up to 5 MB.'}</p>
+      <p className="mt-1 text-[13px] text-muted-foreground">{hint ?? 'PNG or JPEG, up to 5 MB.'}</p>
     </div>
   )
 }

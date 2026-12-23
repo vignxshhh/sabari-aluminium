@@ -2,8 +2,9 @@ import { Archive, ArchiveRestore, Copy, Pencil, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { PageHeader } from '@/app/AppLayout'
+import { ProductDrawing } from '@/components/Elevation'
 import { Button } from '@/components/ui/button'
-import { Checkbox } from '@/components/ui/form'
+import { Switch } from '@/components/ui/form'
 import { ActiveBadge, EmptyState, QueryView, SearchInput } from '@/components/ui/layout'
 import { ActionMenu } from '@/components/ui/menu'
 import { formatINR } from '@/domain/currency'
@@ -40,7 +41,7 @@ export function TemplatesPage() {
       </PageHeader>
       <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-3">
         <SearchInput aria-label="Search templates" placeholder="Search templates" className="min-w-56 flex-1" value={search} onChange={(event) => setSearch(event.target.value)} />
-        <Checkbox label="Show archived" checked={archived} onChange={(event) => setArchived(event.target.checked)} />
+        <Switch label="Show archived" checked={archived} onChange={(event) => setArchived(event.target.checked)} />
       </div>
       <QueryView query={templates}>
         {(all) => {
@@ -62,11 +63,14 @@ export function TemplatesPage() {
               {rows.map((template) => {
                 const product = products.data?.find((item) => item.id === template.product_id)
                 return (
-                  <li key={template.id} className="rounded-xl border bg-white p-4 shadow-xs">
+                  <li key={template.id} className="surface p-5">
                     <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <h2 className="font-semibold wrap-anywhere">{template.template_name}</h2>
-                        <p className="text-[13px] text-muted">
+                      <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-muted">
+                        <ProductDrawing name={template.category || template.template_name} />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <h2 className="text-base font-semibold tracking-tight wrap-anywhere">{template.template_name}</h2>
+                        <p className="text-[13px] text-muted-foreground">
                           {[template.category || 'Any category', product && product.product_name !== template.category && product.product_name].filter(Boolean).join(' · ')}
                         </p>
                       </div>

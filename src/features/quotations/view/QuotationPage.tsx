@@ -11,6 +11,7 @@ import { formatINR } from '@/domain/currency'
 import { useCompany } from '@/features/settings/api'
 import { formatDate, formatDateTime, todayInIndia } from '@/lib/dates'
 import { type Quotation, useQuotation, useRevisions } from '../api'
+import { TotalPanel } from '../builder/SummaryCard'
 import { useDownloadPdf, useQuotationPdf, withCompany } from '../usePdf'
 import { usePrintSettings } from '../usePrintSettings'
 import { useQuotationActions } from '../useQuotationActions'
@@ -70,7 +71,7 @@ function QuotationView({ current, company }: { current: Quotation; company: Quot
 
   return (
     <>
-      <PageHeader title={current.quotation_number}>
+      <PageHeader title={current.quotation_number} back={{ to: '/quotations', label: 'all quotations' }}>
         {!old && !current.archived_at && (
           <Link to={`/quotations/${current.id}/edit`} className={buttonStyles({ variant: 'outline' })}>
             <Pencil /> <span className="max-sm:sr-only">Edit</span>
@@ -82,16 +83,16 @@ function QuotationView({ current, company }: { current: Quotation; company: Quot
       </PageHeader>
 
       {old && (
-        <div role="status" className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-amber-50 px-4 py-3 text-amber-900">
+        <div role="status" className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-warning-soft px-4 py-3 text-warning-strong">
           <span>You are viewing an earlier version, replaced on {formatDateTime(old.created_at)}.</span>
           <Button variant="outline" size="sm" onClick={() => setParams({}, { replace: true })}>
             Show the current version
           </Button>
         </div>
       )}
-      {!old && current.archived_at && <p className="mb-4 rounded-lg bg-slate-100 px-4 py-3">This quotation is archived. Restore it from the menu above to edit it.</p>}
+      {!old && current.archived_at && <p className="mb-4 rounded-lg bg-secondary px-4 py-3">This quotation is archived. Restore it from the menu above to edit it.</p>}
 
-      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-6">
         <Card
           className="max-xl:order-2"
           title="Preview"
@@ -109,9 +110,12 @@ function QuotationView({ current, company }: { current: Quotation; company: Quot
         </Card>
         <div className="space-y-5">
           <Card>
-            <div className="mb-4 flex items-center justify-between gap-3">
-              <span className="text-xl font-bold text-primary tabular-nums">{formatINR(quotation.grand_total)}</span>
-              <StatusBadge status={status} />
+            <div className="-mt-4 mb-4">
+              <TotalPanel total={quotation.grand_total}>
+                <span className="text-foreground">
+                  <StatusBadge status={status} />
+                </span>
+              </TotalPanel>
             </div>
             <div className="grid gap-2">
               <Button loading={download.isPending} onClick={() => download.mutate(quotation)}>
@@ -124,13 +128,13 @@ function QuotationView({ current, company }: { current: Quotation; company: Quot
                 <MessageCircle /> Share on WhatsApp
               </Button>
             </div>
-            {status === 'draft' && <p className="mt-3 text-[13px] text-muted">Drafts are printed with a DRAFT mark. Mark it as Sent from the menu to remove it.</p>}
+            {status === 'draft' && <p className="mt-3 text-[13px] text-muted-foreground">Drafts are printed with a DRAFT mark. Mark it as Sent from the menu to remove it.</p>}
           </Card>
           <Card title="Details">
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
               <Detail label="Customer">
                 {current.customer_id ? (
-                  <Link className="text-secondary underline-offset-2 hover:underline" to={`/customers/${current.customer_id}`}>
+                  <Link className="text-brand underline-offset-2 hover:underline" to={`/customers/${current.customer_id}`}>
                     {content.customer.name}
                   </Link>
                 ) : (
@@ -153,7 +157,7 @@ function QuotationView({ current, company }: { current: Quotation; company: Quot
                   <li key={item.id} className="flex items-center justify-between gap-3">
                     <span>
                       {item.revision_number ? `Rev. ${item.revision_number}` : 'First issue'}
-                      <span className="block text-[13px] text-muted">
+                      <span className="block text-[13px] text-muted-foreground">
                         {formatINR(item.snapshot.grand_total)} · replaced {formatDateTime(item.created_at)}
                       </span>
                     </span>
@@ -177,7 +181,7 @@ function Detail({ label, children }: { label: string; children: ReactNode }) {
   if (!children) return null
   return (
     <>
-      <dt className="text-muted">{label}</dt>
+      <dt className="text-muted-foreground">{label}</dt>
       <dd className="min-w-0 text-right wrap-anywhere">{children}</dd>
     </>
   )

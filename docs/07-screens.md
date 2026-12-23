@@ -2,9 +2,12 @@
 
 ## Visual design
 
-- Colours: primary `#134E4A`, secondary `#0F766E`, background `#F8FAFC`, card `#FFFFFF`, text `#0F172A`, muted text `#64748B`, border `#E2E8F0`, success `#16A34A`, warning `#D97706`, error `#DC2626`
-- Inter font, body text at least 14px, form inputs 16px on phones
-- Plain rounded cards with light borders; little animation
+- Colours, shadows and animations are named once in `src/index.css`, using shadcn/ui names such as `primary`, `muted` and `border`. Screens use the names, never raw colour values.
+- Dark teal `#134E4A` is for the main action and the grand total; teal `#0F766E` is for links and graphs. The page and menu are light aluminium greys. Text contrast meets WCAG AA.
+- Archivo font, body text 14px, form inputs 16px on phones. Numbers line up in columns.
+- White panels on the grey page, with no panel inside another panel
+- Animation only answers an action: pressing, switching, opening. It is off for people who ask their device for less motion.
+- **Drawings to scale:** each square-foot row shows a front view of the window or door from its width, height, product name and track. Rows of one product share a scale, so a wrongly typed size stands out. It is a guide only and is not printed. The rules are in `src/domain/elevation.ts`.
 - Statuses use a word as well as a colour
 - Buttons say what they do, such as "Save quotation"
 
@@ -48,18 +51,22 @@ PDF preview, status, actions and list of revisions. Any revision can be opened a
 
 ## Lists
 
-- **Quotations:** filters above the table, sortable columns, 20 per page, actions menu on each row, archived hidden by default
+- **Quotations:** status buttons, search and more filters above the table, sortable columns, 20 per page, actions menu on each row, archived hidden by default
 - **Customers:** search, Add customer, CSV export (admin); the detail page shows quotation history and Create quotation
 - **Products:** search, category and active filters; edit in a dialog
 - **Templates:** edit, duplicate and archive
 
 ## Dashboard
 
-Eight cards, three charts, recent quotations and quick actions. Employees do not see Add product. A new installation shows a helpful empty state, not zero-filled charts.
+- **Values:** total quoted value, accepted value, and a graph per month that switches between value and number of quotations
+- **Status:** total quotations, one bar split by status, and a row for each status that opens the filtered list; then the number of customers
+- **Recent quotations** and quick actions
+
+Employees do not see Add product. A new installation shows a helpful empty state, not zero-filled charts.
 
 ## Settings
 
-Tabs: Company, Branding, Quotation defaults, Terms, Printing, Staff, Data. Each tab saves separately and warns about unsaved changes.
+Sections: Company, Branding, Quotation defaults, Terms, Material options, Printing, Staff, Data. They are listed beside the form, or in a scrolling row on phones. Each section saves separately and warns about unsaved changes.
 
 ## Accessibility
 

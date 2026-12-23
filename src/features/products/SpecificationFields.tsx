@@ -105,7 +105,7 @@ function MultipleSpec({ list, options, value, onChange }: SpecProps<string[]>) {
               onClick={() => toggle(option)}
               className={cn(
                 'inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[13px]',
-                selected ? 'border-secondary bg-teal-50 font-medium text-primary' : 'bg-white hover:bg-slate-50',
+                selected ? 'border-brand bg-brand-soft font-medium text-primary' : 'bg-card hover:bg-muted',
               )}
             >
               {selected && <Check className="size-3.5" aria-hidden />}
@@ -122,7 +122,7 @@ function MultipleSpec({ list, options, value, onChange }: SpecProps<string[]>) {
             }}
           />
         ) : (
-          <button type="button" onClick={() => setAdding(true)} className="inline-flex h-8 items-center gap-1 rounded-full border border-dashed px-3 text-[13px] text-secondary hover:bg-slate-50">
+          <button type="button" onClick={() => setAdding(true)} className="inline-flex h-8 items-center gap-1 rounded-full border border-dashed px-3 text-[13px] text-brand hover:bg-muted">
             <Plus className="size-3.5" aria-hidden /> Add custom
           </button>
         )}

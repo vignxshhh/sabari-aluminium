@@ -50,7 +50,7 @@ export const CustomerSection = memo(function CustomerSection({ customerId, custo
         <Field label="Customer name" required error={fieldErrors.name}>
           {(props) =>
             customerId ? (
-              <Input {...props} value={customer.name} readOnly className="bg-slate-50" />
+              <Input {...props} value={customer.name} readOnly />
             ) : (
               <Combobox<Customer>
                 {...props}
@@ -64,7 +64,7 @@ export const CustomerSection = memo(function CustomerSection({ customerId, custo
                 renderOption={(option) => (
                   <>
                     <span className="font-medium">{option.customer_name}</span>
-                    <span className="block truncate text-[13px] text-muted">
+                    <span className="block truncate text-[13px] text-muted-foreground">
                       {[option.phone, option.billing_address].filter(Boolean).join(' · ') || 'No contact details'}
                     </span>
                   </>
@@ -79,7 +79,7 @@ export const CustomerSection = memo(function CustomerSection({ customerId, custo
         </Field>
       </div>
       {customerId && (
-        <p className="mt-3 flex items-center gap-2 text-[13px] text-muted">
+        <p className="mt-3 flex items-center gap-2 text-[13px] text-muted-foreground">
           <UserCheck className="size-4 text-success" aria-hidden /> Saved customer. Changes here affect only this quotation.
         </p>
       )}
@@ -88,7 +88,7 @@ export const CustomerSection = memo(function CustomerSection({ customerId, custo
           <div
             key={match.id}
             role="status"
-            className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-amber-50 px-3 py-2 text-amber-900"
+            className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-warning-soft px-3 py-2 text-warning-strong"
           >
             <span>
               This looks like <strong>{match.customer_name}</strong>, who is already saved{match.is_archived ? ' (archived)' : ''}.
@@ -104,7 +104,7 @@ export const CustomerSection = memo(function CustomerSection({ customerId, custo
         summary={
           <>
             Address and more details
-            {customer.billingAddress && <span className="ml-2 font-normal text-muted">{customer.billingAddress.split('\n')[0]}</span>}
+            {customer.billingAddress && <span className="ml-2 font-normal text-muted-foreground">{customer.billingAddress.split('\n')[0]}</span>}
           </>
         }
       >

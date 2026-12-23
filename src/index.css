@@ -1,35 +1,166 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/inter';
+@import '@fontsource-variable/archivo';
 
-@theme {
-  --font-sans: 'Inter Variable', system-ui, sans-serif;
-  --color-primary: #134e4a;
-  --color-secondary: #0f766e;
-  --color-page: #f8fafc;
-  --color-ink: #0f172a;
-  --color-muted: #64748b;
-  --color-line: #e2e8f0;
-  --color-success: #16a34a;
-  --color-warning: #d97706;
-  --color-danger: #dc2626;
+/* Colour names follow shadcn/ui, so its components can be added without changes. */
+:root {
+  --background: #f2f5f4;
+  --foreground: #13211f;
+  --card: #ffffff;
+  --card-foreground: #13211f;
+  --popover: #ffffff;
+  --popover-foreground: #13211f;
+  --primary: #134e4a;
+  --primary-foreground: #ffffff;
+  --secondary: #e6edeb;
+  --secondary-foreground: #13211f;
+  --muted: #f2f5f4;
+  --muted-foreground: #556562;
+  --accent: #e6edeb;
+  --accent-foreground: #13211f;
+  --destructive: #b9332b;
+  --border: #dae2e0;
+  --input: #bccac6;
+  --ring: #0f766e;
+  --sidebar: #e4ebe9;
+  /* Links, the current selection and charts. */
+  --brand: #0f766e;
+  --brand-soft: #e1f0ed;
+}
+
+@theme inline {
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+
+  --color-success: #15803d;
+  --color-warning: #a85d06;
+  --color-warning-soft: #fcf1dc;
+  --color-warning-strong: #6f3f06;
+  --color-info-soft: #e3eff8;
+  --color-info-strong: #164a70;
+  --color-danger-soft: #fbe9e7;
+
+  /* Quotation statuses, always shown with their name. */
+  --color-draft: #8a9a97;
+  --color-sent: #2b7cb6;
+  --color-accepted: #1b9a6c;
+  --color-expired: #d98a12;
+  --color-rejected: #c9423a;
+  --color-cancelled: #c0cbc8;
+
+  --shadow-surface: 0 1px 2px rgb(19 50 46 / 0.05);
+  --shadow-popover: 0 12px 32px -8px rgb(19 50 46 / 0.22), 0 2px 6px rgb(19 50 46 / 0.08);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-pop: pop 160ms var(--ease-out);
+  --animate-fade: fade 180ms var(--ease-out);
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-reveal: reveal 420ms var(--ease-out);
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: 150% 0;
+    }
+    to {
+      background-position: -50% 0;
+    }
+  }
+  /* The loading shimmer passes over once more and uncovers the content. */
+  @keyframes reveal {
+    from {
+      mask-image: linear-gradient(100deg, #000 40%, rgb(0 0 0 / 0.15) 60%);
+      mask-size: 300% 100%;
+      mask-position: 100% 0;
+    }
+    to {
+      mask-image: linear-gradient(100deg, #000 40%, rgb(0 0 0 / 0.15) 60%);
+      mask-size: 300% 100%;
+      mask-position: 0 0;
+    }
+  }
+}
+
+/* The white panel that holds content. */
+@utility surface {
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  box-shadow: var(--shadow-surface);
 }
 
 @layer base {
   * {
-    border-color: var(--color-line);
+    border-color: var(--border);
   }
   body {
-    background: var(--color-page);
-    color: var(--color-ink);
+    background: var(--background);
+    color: var(--foreground);
     font-family: var(--font-sans);
     font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
   button:not(:disabled),
-  [role='button'] {
+  [role='button'],
+  summary {
     cursor: pointer;
   }
   :focus-visible {
-    outline: 2px solid var(--color-secondary);
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  ::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.55;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+    }
   }
 }

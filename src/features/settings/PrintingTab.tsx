@@ -2,7 +2,7 @@ import { useMutation } from '@tanstack/react-query'
 import { MarginFields, marginText, parseMargins } from '@/components/MarginFields'
 import { NumberInput } from '@/components/NumberInput'
 import { Button } from '@/components/ui/button'
-import { Checkbox, Field, Select } from '@/components/ui/form'
+import { Field, Select, Switch } from '@/components/ui/form'
 import { type Company, PRINT_MODES, type PrintPreferences, printPreferences } from '@/domain/company'
 import { printPdf, renderCalibration } from '@/pdf/render'
 import { SamplePreview } from './SamplePreview'
@@ -46,7 +46,7 @@ export function PrintingTab({ company }: { company: Company }) {
           <Button variant="outline" disabled={!first} loading={test.isPending} onClick={() => test.mutate()}>
             Print test page
           </Button>
-          <span className="text-[13px] text-muted">Print it on your letterhead at 100% to check the margins.</span>
+          <span className="text-[13px] text-muted-foreground">Print it on your letterhead at 100% to check the margins.</span>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Text size">
@@ -66,9 +66,9 @@ export function PrintingTab({ company }: { company: Company }) {
         </div>
         <fieldset>
           <legend className="mb-2 font-medium">Show on the quotation</legend>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2">
             {(Object.keys(SHOW) as (keyof typeof SHOW)[]).map((name) => (
-              <Checkbox key={name} label={SHOW[name]} checked={values[name]} onChange={(event) => change({ [name]: event.target.checked })} />
+              <Switch key={name} label={SHOW[name]} checked={values[name]} onChange={(event) => change({ [name]: event.target.checked })} />
             ))}
           </div>
         </fieldset>

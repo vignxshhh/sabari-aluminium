@@ -38,7 +38,9 @@ The owner answered the open questions and asked for the build to proceed on 23/1
 
 **D-17 jsPDF instead of React PDF.** Letterhead printing needs different margins on the first and later pages, with table headings repeated. A small layout file (`src/pdf/flow.ts`) on jsPDF gives exact control. Trade-off: the font (Noto Sans) covers English, ₹ and common symbols but not Tamil. The app warns when text cannot be printed.
 
-**D-18 No chart library.** The dashboard needs only simple bars, so they are drawn directly in about 90 lines. Recharts would have been larger than the rest of the dashboard.
+**D-18 No chart library.** The dashboard needs only simple bars, so they are drawn directly in about 150 lines. Recharts would have been larger than the rest of the dashboard.
+
+**D-19 Redesign with shadcn/ui names and Archivo (23/12/2026).** The owner found the first design too basic. Colours now use shadcn/ui names, so its components can be added later without changes. The small components in `src/components/ui` stay our own because they already fit the app. Archivo replaces Inter: it suits an engineering trade and has ₹ and the feet and inch marks. The brief's teals stay; its blue-greys became aluminium greys.
 
 ## Alternatives considered for the overall design
 

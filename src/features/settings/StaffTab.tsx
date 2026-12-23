@@ -5,8 +5,8 @@ import { useState } from 'react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Dialog } from '@/components/ui/dialog'
-import { Checkbox, Field, Input, Select } from '@/components/ui/form'
-import { ActiveBadge, Card, QueryView, Table, Td, Th } from '@/components/ui/layout'
+import { Field, Input, Select, Switch } from '@/components/ui/form'
+import { ActiveBadge, Card, Initials, QueryView, Table, Td, Th } from '@/components/ui/layout'
 import { passwordProblem } from '@/domain/password'
 import { contactFields } from '@/domain/validation'
 import { type Profile, useProfile } from '@/features/auth/AuthProvider'
@@ -20,14 +20,15 @@ export function StaffTab() {
   })
   return (
     <Card
+      flush
       title="Staff"
+      description='When someone leaves, open their record and switch off "Can use the app". Their quotations stay.'
       action={
         <Button size="sm" onClick={() => setEditing('new')}>
           <UserPlus /> Add staff
         </Button>
       }
     >
-      <p className="mb-4 text-muted">When someone leaves, open their record and untick "Can use the app". Their quotations stay.</p>
       <QueryView query={staff}>
         {(people) => (
           <Table label="Staff">
@@ -45,8 +46,13 @@ export function StaffTab() {
               {people.map((person) => (
                 <tr key={person.id}>
                   <Td>
-                    <span className="font-medium">{person.full_name || 'No name yet'}</span>
-                    <span className="block text-[13px] text-muted">{person.email}</span>
+                    <span className="flex items-center gap-3">
+                      <Initials name={person.full_name || person.email} />
+                      <span className="min-w-0">
+                        <span className="font-semibold">{person.full_name || 'No name yet'}</span>
+                        <span className="block text-[13px] text-muted-foreground">{person.email}</span>
+                      </span>
+                    </span>
                   </Td>
                   <Td>{person.role === 'admin' ? 'Admin' : 'Employee'}</Td>
                   <Td>
@@ -161,7 +167,7 @@ function StaffDialog({ person, onClose }: { person?: Profile; onClose: () => voi
             </Select>
           )}
         </Field>
-        <Checkbox label="Can use the app" checked={form.active} onChange={(event) => change({ active: event.target.checked })} />
+        <Switch label="Can use the app" checked={form.active} onChange={(event) => change({ active: event.target.checked })} />
       </div>
     </Dialog>
   )

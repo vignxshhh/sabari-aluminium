@@ -76,14 +76,14 @@ export function Combobox<T>({
         onKeyDown={onKeyDown}
       />
       {visible && (
-        <ul id={listId} role="listbox" className="absolute z-30 mt-1 max-h-72 w-full overflow-y-auto rounded-lg border bg-white p-1 shadow-lg">
+        <ul id={listId} role="listbox" className="absolute z-30 mt-1 max-h-72 w-full origin-top animate-pop overflow-y-auto rounded-xl border bg-popover p-1.5 shadow-popover">
           {options.map((option, index) => (
             <li
               key={optionKey(option)}
               id={`${listId}-${index}`}
               role="option"
               aria-selected={index === active}
-              className={cn('cursor-pointer rounded-md px-3 py-2', index === active && 'bg-slate-100')}
+              className={cn('cursor-pointer rounded-lg px-2.5 py-2', index === active && 'bg-accent')}
               onMouseEnter={() => setActive(index)}
               // Runs before the input loses focus.
               onMouseDown={(event) => {

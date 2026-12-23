@@ -47,30 +47,30 @@ export function PrintDialog({ quotation, settings, mode, onMode, onClose }: Prin
         {(Object.keys(PRINT_MODES) as PrintMode[]).map((value) => (
           <label
             key={value}
-            className="flex cursor-pointer items-start gap-3 rounded-lg border p-3 has-checked:border-secondary has-checked:bg-teal-50"
+            className="flex cursor-pointer items-start gap-3 rounded-lg border p-3 has-checked:border-brand has-checked:bg-brand-soft"
           >
             <input
               type="radio"
               name="print-mode"
-              className="mt-0.5 size-4 accent-secondary"
+              className="mt-0.5 size-4 accent-brand"
               checked={mode === value}
               onChange={() => onMode(value)}
             />
             <span>
               <span className="block font-medium">{PRINT_MODES[value].label}</span>
-              <span className="text-[13px] text-muted">{PRINT_MODES[value].hint}</span>
+              <span className="text-[13px] text-muted-foreground">{PRINT_MODES[value].hint}</span>
             </span>
           </label>
         ))}
       </fieldset>
       {pdf.error && (
-        <p role="alert" className="mt-3 text-danger">
+        <p role="alert" className="mt-3 text-destructive">
           {pdf.error.message}
         </p>
       )}
       {mode !== 'plain' && (
         <>
-          <p className="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-amber-900">
+          <p className="mt-4 rounded-lg bg-warning-soft px-3 py-2 text-warning-strong">
             In the print window, choose <strong>Actual size</strong> or <strong>100%</strong>. “Fit to page” moves the text.
           </p>
           <Alignment key={JSON.stringify([print.first, print.next, mode])} {...{ print, mode, hasOwn, saveOwn, clearOwn }} />

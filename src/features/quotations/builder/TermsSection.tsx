@@ -18,11 +18,11 @@ export const TermsSection = memo(function TermsSection({ terms, saved, onChange 
   const available = saved.filter((term) => !terms.includes(term.text))
   return (
     <Card title="Terms and conditions">
-      {terms.length === 0 && <p className="mb-3 text-muted">None. Nothing will be printed unless you add terms.</p>}
+      {terms.length === 0 && <p className="mb-3 text-muted-foreground">None. Nothing will be printed unless you add terms.</p>}
       <ol className="space-y-2">
         {terms.map((term, index) => (
           <li key={index} className="flex items-start gap-1">
-            <span className="w-6 pt-2 text-muted">{index + 1}.</span>
+            <span className="w-6 pt-2 text-muted-foreground">{index + 1}.</span>
             <Textarea
               rows={1}
               aria-label={`Term ${index + 1}`}

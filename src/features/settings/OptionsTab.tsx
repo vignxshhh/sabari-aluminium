@@ -27,7 +27,7 @@ export function OptionsTab() {
   }
   return (
     <>
-      <p className="mb-4 text-muted">Choices offered when describing materials. The standard ones are fixed; you can add, rename and remove your own.</p>
+      <p className="mb-4 text-muted-foreground">Choices offered when describing materials. The standard ones are fixed; you can add, rename and remove your own.</p>
       <QueryView query={options}>
         {(saved) => (
           <div className="grid items-start gap-5 md:grid-cols-2">
@@ -41,7 +41,7 @@ export function OptionsTab() {
                   </Button>
                 }
               >
-                <p className="text-[13px] text-muted">Standard: {SPEC_LISTS[list].options.join(', ')}</p>
+                <p className="text-[13px] text-muted-foreground">Standard: {SPEC_LISTS[list].options.join(', ')}</p>
                 <ul className="mt-2">
                   {saved
                     .filter((option) => option.list_name === list)

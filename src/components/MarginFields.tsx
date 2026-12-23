@@ -29,7 +29,7 @@ export function MarginFields({ legend, value, onChange }: { legend: string; valu
   return (
     <fieldset>
       <legend className="mb-2 font-medium">{legend}</legend>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="grid items-end grid-cols-2 gap-3 sm:grid-cols-4">
         {SIDES.map((side) => (
           <Field key={side} label={`${LIMITS[side].label} (mm)`} error={problem(side, value[side])}>
             {(props) => <NumberInput {...props} value={value[side]} onValue={(text) => onChange({ ...value, [side]: text })} />}

@@ -17,7 +17,7 @@ export function CustomerPage() {
   const customer = useCustomer(id)
   return (
     <>
-      <PageHeader title={customer.data?.customer_name ?? 'Customer'}>
+      <PageHeader title={customer.data?.customer_name ?? 'Customer'} back={{ to: '/customers', label: 'customers' }}>
         {customer.data && !customer.data.is_archived && (
           <Link to={`/quotations/new?customer=${id}`} className={buttonStyles()}>
             <FilePlus2 /> <span className="max-sm:sr-only">Create Quotation</span>
@@ -64,28 +64,27 @@ function CustomerView({ customer }: { customer: CustomerSummary }) {
           </div>
         }
       >
-        {customer.is_archived && <p className="mb-3 rounded-lg bg-slate-100 px-3 py-2">This customer is archived.</p>}
+        {customer.is_archived && <p className="mb-3 rounded-lg bg-accent px-3 py-2">This customer is archived.</p>}
         <dl className="space-y-3">
           {details.map(([label, value]) => (
             <div key={label}>
-              <dt className="text-[13px] text-muted">{label}</dt>
+              <dt className="text-[13px] text-muted-foreground">{label}</dt>
               <dd className="wrap-anywhere whitespace-pre-line">{value}</dd>
             </div>
           ))}
         </dl>
         <dl className="mt-3 grid grid-cols-2 gap-3 border-t pt-3">
           <div>
-            <dt className="text-[13px] text-muted">Total quoted</dt>
+            <dt className="text-[13px] text-muted-foreground">Total quoted</dt>
             <dd className="font-semibold tabular-nums">{formatINR(customer.quotation_value)}</dd>
           </div>
           <div>
-            <dt className="text-[13px] text-muted">Last quotation</dt>
+            <dt className="text-[13px] text-muted-foreground">Last quotation</dt>
             <dd>{formatDate(customer.last_quotation_date) || 'None'}</dd>
           </div>
         </dl>
       </Card>
-      <section className="min-w-0 rounded-xl border bg-white shadow-xs">
-        <h2 className="border-b px-5 py-4 font-semibold">Quotation history</h2>
+      <Card flush title="Quotation history" className="min-w-0">
         <QueryView query={history}>
           {({ rows, total, page: shown }) =>
             rows.length ? (
@@ -98,7 +97,7 @@ function CustomerView({ customer }: { customer: CustomerSummary }) {
             )
           }
         </QueryView>
-      </section>
+      </Card>
       {editing && <CustomerDialog customer={customer} onClose={() => setEditing(false)} />}
     </div>
   )

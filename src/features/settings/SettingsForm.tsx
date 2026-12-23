@@ -39,14 +39,13 @@ interface SettingsCardProps {
 
 export function SettingsCard({ title, intro, form, onSave, children }: SettingsCardProps) {
   return (
-    <Card title={title}>
-      {intro && <p className="mb-4 text-muted">{intro}</p>}
+    <Card title={title} description={intro}>
       <div className="space-y-5">{children}</div>
-      <div className="mt-6 flex items-center gap-3 border-t pt-4">
+      <div className="-mx-4 mt-6 -mb-4 flex items-center gap-3 rounded-b-xl border-t bg-muted px-4 py-3.5 sm:-mx-6 sm:-mb-6 sm:px-6">
         <Button disabled={!form.dirty || !onSave} loading={form.saving} onClick={() => onSave?.()}>
           Save changes
         </Button>
-        <span role="status" className="text-[13px] text-muted">
+        <span role="status" className="text-[13px] text-muted-foreground">
           {!onSave ? 'Correct the highlighted fields first' : form.dirty ? 'Not saved yet' : ''}
         </span>
       </div>

@@ -2,7 +2,7 @@ import { Plus, Trash2 } from 'lucide-react'
 import { memo, useState } from 'react'
 import { NumberInput } from '@/components/NumberInput'
 import { Button } from '@/components/ui/button'
-import { Checkbox, Field, Input, Select } from '@/components/ui/form'
+import { Checkbox, Field, Input, Select, Switch } from '@/components/ui/form'
 import { Card } from '@/components/ui/layout'
 import { newCharge } from '@/domain/factory'
 import { CHARGE_SUGGESTIONS, DISCOUNT_LABELS, GST_LABELS, ROUNDING_CHOICES } from '@/domain/options'
@@ -63,7 +63,7 @@ export const ExtrasSection = memo(function ExtrasSection(props: ExtrasSectionPro
                   </Button>
                 </div>
                 {(nameError || amountError) && (
-                  <p role="alert" className="mt-1 text-[13px] text-danger">
+                  <p role="alert" className="mt-1 text-[13px] text-destructive">
                     {[nameError, amountError].filter(Boolean).join('. ')}
                   </p>
                 )}
@@ -83,7 +83,7 @@ export const ExtrasSection = memo(function ExtrasSection(props: ExtrasSectionPro
         </Button>
       </div>
 
-      <div className="mt-5 grid gap-4 border-t pt-5 sm:grid-cols-2">
+      <div className="mt-6 grid gap-x-4 gap-y-5 border-t pt-6 sm:grid-cols-2">
         <div className="flex gap-2">
           <Field label="Discount" className="flex-1">
             {(control) => (
@@ -132,8 +132,8 @@ export const ExtrasSection = memo(function ExtrasSection(props: ExtrasSectionPro
           )}
         </div>
         <RoundingField value={roundingInches} error={errors.roundingInches} onChange={(value) => onChange({ roundingInches: value })} />
-        <Checkbox
-          className="sm:pt-6"
+        <Switch
+          className="sm:pt-7"
           label="Round the grand total to the nearest rupee"
           checked={roundOff}
           onChange={(event) => onChange({ roundOff: event.target.checked })}

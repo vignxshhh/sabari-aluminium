@@ -29,7 +29,7 @@ export function CategoryField({ label, value, optional, error, onChange }: Categ
             <Input {...props} autoFocus maxLength={100} placeholder="Name of the new category" value={value} onChange={(event) => onChange(event.target.value)} />
             <button
               type="button"
-              className="shrink-0 text-[13px] text-secondary underline"
+              className="shrink-0 text-[13px] text-brand underline"
               onClick={() => {
                 setIsNew(false)
                 onChange(optional ? '' : PRODUCT_CATEGORIES[0]!)

@@ -3,8 +3,8 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { PageHeader } from '@/app/AppLayout'
 import { Button } from '@/components/ui/button'
-import { Checkbox } from '@/components/ui/form'
-import { EmptyState, Pagination, QueryView, SearchInput, Table, Td, Th } from '@/components/ui/layout'
+import { Switch } from '@/components/ui/form'
+import { EmptyState, Initials, Pagination, QueryView, SearchInput, Table, Td, Th } from '@/components/ui/layout'
 import { ActionMenu } from '@/components/ui/menu'
 import { formatINR } from '@/domain/currency'
 import { formatDate } from '@/lib/dates'
@@ -31,8 +31,8 @@ export function CustomersPage() {
           <UserPlus /> <span className="max-sm:sr-only">Add customer</span>
         </Button>
       </PageHeader>
-      <section className="rounded-xl border bg-white shadow-xs">
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-b p-4">
+      <section className="surface">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 p-4 sm:px-6">
           <SearchInput
             aria-label="Search customers"
             placeholder="Search name, company, phone or email"
@@ -40,7 +40,7 @@ export function CustomersPage() {
             value={search}
             onChange={(event) => set({ q: event.target.value })}
           />
-          <Checkbox label="Show archived" checked={archived} onChange={(event) => set({ archived: event.target.checked ? '1' : '' })} />
+          <Switch label="Show archived" checked={archived} onChange={(event) => set({ archived: event.target.checked ? '1' : '' })} />
         </div>
         <QueryView query={list}>
           {({ rows, total, page }) =>
@@ -62,17 +62,22 @@ export function CustomersPage() {
                   </thead>
                   <tbody>
                     {rows.map((customer) => (
-                      <tr key={customer.id} className="hover:bg-slate-50">
-                        <Td className="max-w-60">
-                          <Link to={`/customers/${customer.id}`} className="block truncate font-medium text-secondary underline-offset-2 hover:underline">
+                      <tr key={customer.id} className="transition-colors hover:bg-muted">
+                        <Td className="max-w-64">
+                          <div className="flex items-center gap-3">
+                          <span className="max-sm:hidden"><Initials name={customer.customer_name} /></span>
+                          <div className="min-w-0">
+                          <Link to={`/customers/${customer.id}`} className="block truncate font-semibold text-brand underline-offset-2 hover:underline">
                             {customer.customer_name}
                           </Link>
-                          <span className="block truncate text-[13px] text-muted">{customer.company_name}</span>
-                          <span className="block text-[13px] text-muted sm:hidden">{customer.phone}</span>
+                          <span className="block truncate text-[13px] text-muted-foreground">{customer.company_name}</span>
+                          <span className="block text-[13px] text-muted-foreground sm:hidden">{customer.phone}</span>
+                          </div>
+                          </div>
                         </Td>
                         <Td className="max-w-52 max-sm:hidden">
                           {customer.phone}
-                          <span className="block truncate text-[13px] text-muted">{customer.email}</span>
+                          <span className="block truncate text-[13px] text-muted-foreground">{customer.email}</span>
                         </Td>
                         <Td className="max-w-64 truncate max-lg:hidden">{[customer.billing_address, customer.city].filter(Boolean).join(', ')}</Td>
                         <Td className="text-right tabular-nums">{customer.quotation_count}</Td>

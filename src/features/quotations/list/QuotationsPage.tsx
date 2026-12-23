@@ -3,8 +3,9 @@ import { CreateQuotationLink, PageHeader } from '@/app/AppLayout'
 import { NumberInput } from '@/components/NumberInput'
 import { Button } from '@/components/ui/button'
 import { Disclosure } from '@/components/ui/disclosure'
-import { Checkbox, Field, Input, Select } from '@/components/ui/form'
+import { Field, Input, Switch } from '@/components/ui/form'
 import { EmptyState, Pagination, QueryView, SearchInput } from '@/components/ui/layout'
+import { Segmented } from '@/components/ui/segmented'
 import { STATUS_LABELS } from '@/domain/options'
 import type { QuotationStatus } from '@/domain/types'
 import { useDebounced } from '@/lib/useDebounced'
@@ -46,9 +47,15 @@ export function QuotationsPage() {
       <PageHeader title="All Quotations">
         <CreateQuotationLink />
       </PageHeader>
-      <section className="rounded-xl border bg-white shadow-xs">
-        <div className="space-y-3 border-b p-4">
-          <div className="flex flex-wrap gap-3">
+      <section className="surface">
+        <div className="space-y-3 p-4 sm:px-6">
+          <div className="flex flex-wrap items-center gap-3">
+            <Segmented
+              label="Status"
+              value={filters.status}
+              onChange={(status) => set({ status })}
+              options={[{ value: '', label: 'All' }, ...Object.entries(STATUS_LABELS).map(([value, label]) => ({ value: value as QuotationStatus, label }))]}
+            />
             <SearchInput
               aria-label="Search quotations"
               placeholder="Search number, customer or project"
@@ -56,14 +63,6 @@ export function QuotationsPage() {
               value={params.get('q') ?? ''}
               onChange={(event) => set({ q: event.target.value })}
             />
-            <Select aria-label="Status" className="w-40" value={filters.status} onChange={(event) => set({ status: event.target.value })}>
-              <option value="">All statuses</option>
-              {Object.entries(STATUS_LABELS).map(([value, label]) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
-            </Select>
           </div>
           <Disclosure
             openWhen={Boolean(filters.from || filters.to || params.get('min') || params.get('max') || filters.archived)}
@@ -99,8 +98,8 @@ export function QuotationsPage() {
                 {(props) => <NumberInput {...props} value={params.get('max') ?? ''} onValue={(max) => set({ max })} />}
               </Field>
             </div>
-            <Checkbox
-              className="mt-3"
+            <Switch
+              className="mt-4"
               label="Show archived quotations"
               checked={filters.archived}
               onChange={(event) => set({ archived: event.target.checked ? '1' : '' })}

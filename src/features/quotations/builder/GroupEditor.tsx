@@ -10,7 +10,9 @@ import { calculateRow } from '@/domain/calculations'
 import { formatINR } from '@/domain/currency'
 import { Decimal } from '@/domain/decimal'
 import { buildDescription } from '@/domain/description'
+import { elevationKind } from '@/domain/elevation'
 import { newRow } from '@/domain/factory'
+import { toInches } from '@/domain/measurements'
 import { PRICING } from '@/domain/options'
 import type { PricingMethod, QuotationGroup, QuotationRow, Specifications } from '@/domain/types'
 import { fullSpecifications, type Product, type Template, useProducts, useTemplates } from '@/features/products/api'
@@ -145,11 +147,14 @@ export const GroupEditor = memo(function GroupEditor({ group, index, count, roun
     (total, row) => total.plus(calculateRow(row, group.pricingMethod, roundingInches).amount),
     new Decimal(0),
   )
+  const kind = elevationKind(`${group.productName} ${category ?? ''}`)
+  // One scale for all of this product's drawings, so their sizes can be compared.
+  const largest = Math.max(0, ...group.rows.flatMap((row) => [toInches(row.widthFt, row.widthIn).toNumber(), toInches(row.heightFt, row.heightIn).toNumber()]))
   const name = group.productName || `Product ${index + 1}`
 
   return (
-    <section aria-label={name} className={cn('rounded-xl border bg-white shadow-xs', hasErrors && 'border-danger')}>
-      <div className="flex items-center gap-2 border-b px-3 py-2 sm:px-4">
+    <section aria-label={name} className={cn('surface', hasErrors && 'border-destructive')}>
+      <div className="flex items-center gap-2 px-3 pt-3 pb-1 sm:px-4 sm:pt-4">
         <Button
           variant="ghost"
           size="icon"
@@ -159,10 +164,10 @@ export const GroupEditor = memo(function GroupEditor({ group, index, count, roun
         >
           {collapsed ? <ChevronRight /> : <ChevronDown />}
         </Button>
-        <h2 className="min-w-0 flex-1 truncate font-semibold">
+        <h2 className="min-w-0 flex-1 truncate text-base font-semibold tracking-tight">
           {index + 1}. {name}
         </h2>
-        <span className="font-semibold tabular-nums">{formatINR(subtotal)}</span>
+        <span className="text-base font-semibold tabular-nums">{formatINR(subtotal)}</span>
         <ActionMenu
           label={`Actions for ${name}`}
           items={[
@@ -191,7 +196,7 @@ export const GroupEditor = memo(function GroupEditor({ group, index, count, roun
         />
       </div>
       {!collapsed && (
-        <div className="space-y-4 p-4 sm:p-5">
+        <div className="space-y-5 p-4 sm:px-6 sm:pt-3 sm:pb-6">
           <div className="grid gap-4 sm:grid-cols-[1.4fr_1.2fr_1fr]">
             <Field label="Product" required error={errors[`${path}.productName`]}>
               {(props) => (
@@ -205,7 +210,7 @@ export const GroupEditor = memo(function GroupEditor({ group, index, count, roun
                   renderOption={(product) => (
                     <span className="flex justify-between gap-3">
                       <span>{product.product_name}</span>
-                      <span className="shrink-0 text-muted">
+                      <span className="shrink-0 text-muted-foreground">
                         {product.default_rate === null ? 'No rate set' : `₹${product.default_rate} ${PRICING[product.pricing_method].unit}`}
                       </span>
                     </span>
@@ -285,7 +290,7 @@ export const GroupEditor = memo(function GroupEditor({ group, index, count, roun
               )}
             </Field>
             {group.descriptionEdited && (
-              <Button variant="ghost" size="sm" className="mt-1 text-secondary" onClick={regenerate}>
+              <Button variant="ghost" size="sm" className="mt-1 text-brand" onClick={regenerate}>
                 <RefreshCw /> Regenerate from specifications
               </Button>
             )}
@@ -293,10 +298,10 @@ export const GroupEditor = memo(function GroupEditor({ group, index, count, roun
 
           <div>
             <div
-              className={cn('hidden gap-x-3 border-b pb-2 text-xs font-semibold text-muted md:grid', ROW_GRID[group.pricingMethod])}
+              className={cn('hidden gap-x-3 rounded-lg bg-muted px-2 py-2 text-[13px] font-medium text-muted-foreground md:grid', ROW_GRID[group.pricingMethod])}
               aria-hidden
             >
-              <span>#</span>
+              <span>{group.pricingMethod === 'sqft' ? 'Drawing' : '#'}</span>
               {HEADINGS[group.pricingMethod].map((heading) => (
                 <span key={heading}>{heading}</span>
               ))}
@@ -311,6 +316,9 @@ export const GroupEditor = memo(function GroupEditor({ group, index, count, roun
                   index={rowIndex}
                   path={`${path}.rows.${rowIndex}`}
                   method={group.pricingMethod}
+                  kind={kind}
+                  track={group.specifications.track}
+                  largest={largest}
                   roundingInches={roundingInches}
                   isLast={rowIndex === group.rows.length - 1}
                   autoFocus={row.id === focusRow}
@@ -321,11 +329,11 @@ export const GroupEditor = memo(function GroupEditor({ group, index, count, roun
               ))}
             </ul>
             {errors[`${path}.rows`] && (
-              <p role="alert" className="py-2 text-danger">
+              <p role="alert" className="py-2 text-destructive">
                 {errors[`${path}.rows`]}
               </p>
             )}
-            <Button variant="outline" className="mt-2 w-full border-dashed border-secondary text-secondary" onClick={addRow}>
+            <Button variant="outline" className="mt-1 w-full border-dashed border-brand/60 text-brand shadow-none hover:bg-brand-soft" onClick={addRow}>
               <Plus /> Add measurement
             </Button>
           </div>

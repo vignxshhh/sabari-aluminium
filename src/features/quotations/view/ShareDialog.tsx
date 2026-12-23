@@ -81,7 +81,7 @@ export function ShareDialog({ quotation, print, onClose }: { quotation: Quotatio
       <div className="space-y-4">
         <MissingCharacters pdf={pdf.data} />
         {isDraft && step === 'start' && (
-          <div className="rounded-lg bg-amber-50 px-3 py-3 text-amber-900">
+          <div className="rounded-lg bg-warning-soft px-3 py-3 text-warning-strong">
             <p className="mb-2">This is still a draft, so the PDF is marked DRAFT. Mark it as Sent first to remove the mark.</p>
             <Button variant="outline" size="sm" loading={setStatus.isPending} onClick={() => markSent()}>
               Mark as Sent
@@ -89,7 +89,7 @@ export function ShareDialog({ quotation, print, onClose }: { quotation: Quotatio
           </div>
         )}
         {step === 'attach' && (
-          <p role="status" className="rounded-lg bg-sky-50 px-3 py-3 text-sky-900">
+          <p role="status" className="rounded-lg bg-info-soft px-3 py-3 text-info-strong">
             The PDF was downloaded and WhatsApp was opened. <strong>Please attach the downloaded PDF</strong> to the message before sending.
           </p>
         )}
@@ -102,7 +102,7 @@ export function ShareDialog({ quotation, print, onClose }: { quotation: Quotatio
           </div>
         )}
         {pdf.error && (
-          <p role="alert" className="text-danger">
+          <p role="alert" className="text-destructive">
             {pdf.error.message}
           </p>
         )}

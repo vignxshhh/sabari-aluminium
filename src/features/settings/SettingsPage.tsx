@@ -1,3 +1,4 @@
+import { Building2, Database, FileCog, Image, ListChecks, type LucideIcon, Printer, ScrollText, UsersRound } from 'lucide-react'
 import type { ComponentType } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { PageHeader } from '@/app/AppLayout'
@@ -14,15 +15,15 @@ import { PrintingTab } from './PrintingTab'
 import { StaffTab } from './StaffTab'
 import { TermsTab } from './TermsTab'
 
-const TABS: Record<string, { label: string; Tab: ComponentType<{ company: Company }> }> = {
-  company: { label: 'Company', Tab: CompanyTab },
-  branding: { label: 'Branding', Tab: BrandingTab },
-  defaults: { label: 'Quotation defaults', Tab: DefaultsTab },
-  terms: { label: 'Terms', Tab: TermsTab },
-  options: { label: 'Material options', Tab: OptionsTab },
-  printing: { label: 'Printing', Tab: PrintingTab },
-  staff: { label: 'Staff', Tab: StaffTab },
-  data: { label: 'Data', Tab: DataTab },
+const TABS: Record<string, { label: string; icon: LucideIcon; Tab: ComponentType<{ company: Company }> }> = {
+  company: { label: 'Company', icon: Building2, Tab: CompanyTab },
+  branding: { label: 'Branding', icon: Image, Tab: BrandingTab },
+  defaults: { label: 'Quotation defaults', icon: FileCog, Tab: DefaultsTab },
+  terms: { label: 'Terms', icon: ScrollText, Tab: TermsTab },
+  options: { label: 'Material options', icon: ListChecks, Tab: OptionsTab },
+  printing: { label: 'Printing', icon: Printer, Tab: PrintingTab },
+  staff: { label: 'Staff', icon: UsersRound, Tab: StaffTab },
+  data: { label: 'Data', icon: Database, Tab: DataTab },
 }
 
 export function SettingsPage() {
@@ -34,22 +35,26 @@ export function SettingsPage() {
   return (
     <>
       <PageHeader title="Settings" />
-      <nav aria-label="Settings sections" className="mb-5 flex gap-1 overflow-x-auto border-b">
-        {Object.entries(TABS).map(([name, { label }]) => (
-          <Link
-            key={name}
-            to={`/settings?tab=${name}`}
-            aria-current={name === current ? 'page' : undefined}
-            className={cn(
-              '-mb-px border-b-2 border-transparent px-3 py-2.5 font-medium whitespace-nowrap text-muted hover:text-ink focus-visible:-outline-offset-2',
-              name === current && 'border-secondary text-primary',
-            )}
-          >
-            {label}
-          </Link>
-        ))}
-      </nav>
-      <QueryView query={company}>{(data) => <Tab key={current} company={data} />}</QueryView>
+      <div className="grid items-start gap-5 xl:grid-cols-[13rem_minmax(0,1fr)] xl:gap-8">
+        <nav aria-label="Settings sections" className="-mx-4 flex gap-1 overflow-x-auto px-4 py-1 lg:-mx-8 lg:px-8 xl:sticky xl:top-22 xl:mx-0 xl:flex-col xl:p-0">
+          {Object.entries(TABS).map(([name, { label, icon: Icon }]) => (
+            <Link
+              key={name}
+              to={`/settings?tab=${name}`}
+              aria-current={name === current ? 'page' : undefined}
+              className={cn(
+                'flex h-9 shrink-0 items-center gap-2.5 rounded-lg px-3 whitespace-nowrap text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground',
+                name === current && 'bg-secondary font-semibold text-primary hover:text-primary',
+              )}
+            >
+              <Icon className="size-4" aria-hidden /> {label}
+            </Link>
+          ))}
+        </nav>
+        <div className="min-w-0">
+          <QueryView query={company}>{(data) => <Tab key={current} company={data} />}</QueryView>
+        </div>
+      </div>
     </>
   )
 }

@@ -64,7 +64,7 @@ export function CustomerDialog({ customer, onClose }: { customer?: Customer; onC
         </Field>
       </div>
       {duplicates.data?.map((match) => (
-        <p key={match.id} role="status" className="mb-4 rounded-lg bg-amber-50 px-3 py-2 text-amber-900">
+        <p key={match.id} role="status" className="mb-4 rounded-lg bg-warning-soft px-3 py-2 text-warning-strong">
           This looks like{' '}
           <Link className="font-semibold underline" to={`/customers/${match.id}`} onClick={onClose}>
             {match.customer_name}

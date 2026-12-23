@@ -20,19 +20,19 @@ export function Dialog({ open, onClose, title, description, children, footer, si
   return (
     <Radix.Root open={open} onOpenChange={(next) => !next && onClose()}>
       <Radix.Portal>
-        <Radix.Overlay className="fixed inset-0 z-40 bg-slate-900/40" />
+        <Radix.Overlay className="fixed inset-0 z-40 animate-fade bg-[#0b211f]/45" />
         <Radix.Content
           {...(description ? {} : { 'aria-describedby': undefined })}
           onInteractOutside={(event) => isForm && event.preventDefault()}
           className={cn(
-            'fixed top-1/2 left-1/2 z-50 flex max-h-[92dvh] w-[calc(100vw-1.5rem)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-xl border bg-white shadow-xl',
+            'fixed top-1/2 left-1/2 z-50 flex max-h-[92dvh] w-[calc(100vw-1.5rem)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-2xl bg-popover shadow-popover animate-pop',
             size === 'lg' ? 'max-w-3xl' : 'max-w-lg',
           )}
         >
-          <div className="flex items-start justify-between gap-4 border-b px-5 py-4">
+          <div className="flex items-start justify-between gap-4 px-6 pt-5 pb-1">
             <div>
-              <Radix.Title className="text-base font-semibold">{title}</Radix.Title>
-              {description && <Radix.Description className="mt-1 text-muted">{description}</Radix.Description>}
+              <Radix.Title className="text-lg font-semibold tracking-tight">{title}</Radix.Title>
+              {description && <Radix.Description className="mt-1 text-muted-foreground">{description}</Radix.Description>}
             </div>
             <Radix.Close asChild>
               <Button variant="ghost" size="icon" aria-label="Close" className="-mt-1 -mr-2">
@@ -40,8 +40,8 @@ export function Dialog({ open, onClose, title, description, children, footer, si
               </Button>
             </Radix.Close>
           </div>
-          {children && <div className="overflow-y-auto px-5 py-4">{children}</div>}
-          {footer && <div className="flex flex-wrap justify-end gap-2 border-t px-5 py-3">{footer}</div>}
+          {children && <div className="overflow-y-auto px-6 py-4">{children}</div>}
+          {footer && <div className="flex flex-wrap justify-end gap-2 rounded-b-2xl border-t bg-muted px-6 py-3.5">{footer}</div>}
         </Radix.Content>
       </Radix.Portal>
     </Radix.Root>
