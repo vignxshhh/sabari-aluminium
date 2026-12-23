@@ -38,8 +38,8 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 ## Products (§11)
 
 - [x] PRD-1 (P2) Thirteen preconfigured categories
-- [ ] PRD-2 (P6) Add, edit, search, deactivate and reactivate products
-- [ ] PRD-3 (P6) Name, category, description, pricing method, rate, specifications, colour, finish, optional image, status, dates
+- [x] PRD-2 (P6) Add, edit, search, deactivate and reactivate products
+- [x] PRD-3 (P6) Name, category, description, pricing method, rate, specifications, colour, finish, optional image, status, dates
 - [x] PRD-4 (P4) Selecting a product fills in description, specifications and rate, all still editable
 - [x] PRD-5 (P2) Product changes never affect saved quotations
 - [x] PRD-6 (P2) Products are deactivated, never deleted
@@ -50,9 +50,9 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 - [x] SPC-2 (P4) Every specification optional; custom values can be added and reused
 - [x] SPC-3 (P4) Readable description generated from the selections
 - [x] SPC-4 (P4) A manually edited description is never silently overwritten
-- [ ] TPL-1 (P6) Create, edit, duplicate and archive templates, linked to a category
+- [x] TPL-1 (P6) Create, edit, duplicate and archive templates, linked to a category
 - [x] TPL-2 (P4) Apply a template in a quotation without changing the original
-- [ ] TPL-4 (P6) A template can store a product, pricing method and rate
+- [x] TPL-4 (P6) A template can store a product, pricing method and rate
 - [x] TPL-3 (P2) Preloaded "Standard White Aluminium Sliding Window" template
 
 ## Measurements and pricing (§14 to §17)
@@ -106,25 +106,25 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 - [x] ACT-1 (P4) Save Draft, Save Quotation, Cancel
 - [x] ACT-2 (P5) Preview, Download, Print
 - [x] ACT-3 (P5) WhatsApp share with honest fallback and a copyable message
-- [ ] ACT-4 (P6) Duplicate, giving a new number and Draft status
+- [x] ACT-4 (P6) Duplicate, giving a new number and Draft status
 - [x] ACT-5 (P4) Warning before leaving unsaved work
 - [x] ACT-6 (P5) File name from number and customer name
 
 ## All Quotations (§23)
 
-- [ ] HIS-1 (P6) List with number, customer, project, date, amount, status, last updated and actions
-- [ ] HIS-2 (P6) Filter by customer, number, date range, status and amount; sorting; pagination
-- [ ] HIS-3 (P6) View, edit, duplicate, download, print, share, change status, archive, and delete where allowed
-- [ ] HIS-4 (P6) Coloured statuses; **changed:** Expired is worked out automatically (D-04)
+- [x] HIS-1 (P6) List with number, customer, project, date, amount, status, last updated and actions
+- [x] HIS-2 (P6) Filter by customer, number, date range, status and amount; sorting; pagination
+- [x] HIS-3 (P6) View, edit, duplicate, download, print, share, change status, archive, and delete where allowed
+- [x] HIS-4 (P6) Coloured statuses; **changed:** Expired is worked out automatically (D-04)
 - [x] HIS-5 (P2) Editing updates the same record
 - [x] HIS-6 (P2) Issued versions kept as revisions, viewable from P6
 
 ## Customers (§24)
 
-- [ ] CRM-1 (P6) Table with contact details, quotation count, total value and last quotation date
-- [ ] CRM-2 (P6) Add, edit, search, view, archive
-- [ ] CRM-3 (P6) Quotation history, and create a quotation from the customer page
-- [ ] CRM-4 (P6) Possible-duplicate warning
+- [x] CRM-1 (P6) Table with contact details, quotation count, total value and last quotation date
+- [x] CRM-2 (P6) Add, edit, search, view, archive
+- [x] CRM-3 (P6) Quotation history, and create a quotation from the customer page
+- [x] CRM-4 (P6) Possible-duplicate warning
 - [x] CRM-5 (P2) Archiving a customer leaves quotations untouched
 
 ## Dashboard (§7)

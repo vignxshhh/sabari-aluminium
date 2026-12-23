@@ -1,8 +1,11 @@
-import { type QueryClient, queryOptions, useQuery, useQueryClient } from '@tanstack/react-query'
-import type { PrintMode, PrintPreferences } from '@/domain/company'
+import { type QueryClient, queryOptions, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import type { CompanySnapshot, PrintMode, PrintPreferences } from '@/domain/company'
+import { useCompany } from '@/features/settings/api'
 import { loadBrandImages } from '@/features/settings/assets'
-import { renderQuotation } from '@/pdf/render'
-import type { Quotation } from './api'
+import { pdfFileName } from '@/pdf/fileName'
+import { downloadBlob, renderQuotation } from '@/pdf/render'
+import { fetchQuotation, type Quotation } from './api'
+import { usePrintSettings } from './usePrintSettings'
 
 export interface PdfOptions {
   mode: PrintMode
@@ -31,5 +34,21 @@ const pdfQuery = (queryClient: QueryClient, quotation: Quotation, options: PdfOp
 export const useQuotationPdf = (quotation: Quotation, options: PdfOptions, enabled = true) =>
   useQuery({ ...pdfQuery(useQueryClient(), quotation, options), enabled })
 
-export const createQuotationPdf = (queryClient: QueryClient, quotation: Quotation, options: PdfOptions) =>
-  queryClient.fetchQuery(pdfQuery(queryClient, quotation, options))
+/** A draft always shows the present company details; an issued quotation keeps its own. */
+export const withCompany = (quotation: Quotation, company: CompanySnapshot): Quotation =>
+  quotation.status === 'draft' ? { ...quotation, content: { ...quotation.content, company } } : quotation
+
+/** Creates and downloads the plain A4 version of a quotation, given the quotation or its ID. */
+export function useDownloadPdf() {
+  const queryClient = useQueryClient()
+  const { print } = usePrintSettings()
+  const company = useCompany()
+  return useMutation({
+    mutationFn: async (source: Quotation | string) => {
+      let quotation = typeof source === 'string' ? await fetchQuotation(source) : source
+      if (typeof source === 'string' && company.data) quotation = withCompany(quotation, company.data)
+      const { blob } = await queryClient.fetchQuery(pdfQuery(queryClient, quotation, { mode: 'plain', print }))
+      downloadBlob(blob, pdfFileName(quotation.quotation_number, quotation.content.customer.name, quotation.revision_number))
+    },
+  })
+}

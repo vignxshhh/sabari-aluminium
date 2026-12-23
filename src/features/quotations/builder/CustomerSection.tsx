@@ -2,6 +2,7 @@ import { UserCheck } from 'lucide-react'
 import { memo, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Combobox } from '@/components/ui/combobox'
+import { Disclosure } from '@/components/ui/disclosure'
 import { Field, Input } from '@/components/ui/form'
 import { Card } from '@/components/ui/layout'
 import { emptyCustomer } from '@/domain/factory'
@@ -25,7 +26,9 @@ export const CustomerSection = memo(function CustomerSection({ customerId, custo
   const results = useCustomerSearch(settled.name, searching && !customerId)
   const duplicates = useDuplicateCustomers(settled, null, !customerId)
   const fieldErrors = Object.fromEntries(
-    Object.entries(errors).filter(([path]) => path.startsWith('customer.')).map(([path, message]) => [path.slice(9), message]),
+    Object.entries(errors)
+      .filter(([path]) => path.startsWith('customer.'))
+      .map(([path, message]) => [path.slice(9), message]),
   )
   const hiddenError = Object.keys(fieldErrors).some((name) => name !== 'name' && name !== 'phone')
 
@@ -82,7 +85,11 @@ export const CustomerSection = memo(function CustomerSection({ customerId, custo
       )}
       {!customerId &&
         duplicates.data?.map((match) => (
-          <div key={match.id} role="status" className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-amber-50 px-3 py-2 text-amber-900">
+          <div
+            key={match.id}
+            role="status"
+            className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-amber-50 px-3 py-2 text-amber-900"
+          >
             <span>
               This looks like <strong>{match.customer_name}</strong>, who is already saved{match.is_archived ? ' (archived)' : ''}.
             </span>
@@ -91,15 +98,18 @@ export const CustomerSection = memo(function CustomerSection({ customerId, custo
             </Button>
           </div>
         ))}
-      <details className="mt-4" open={hiddenError || undefined}>
-        <summary className="cursor-pointer font-medium text-secondary">
-          Address and more details
-          {customer.billingAddress && <span className="ml-2 font-normal text-muted">{customer.billingAddress.split('\n')[0]}</span>}
-        </summary>
-        <div className="mt-4">
-          <CustomerFields value={customer} onChange={change} errors={fieldErrors} />
-        </div>
-      </details>
+      <Disclosure
+        className="mt-4"
+        openWhen={hiddenError}
+        summary={
+          <>
+            Address and more details
+            {customer.billingAddress && <span className="ml-2 font-normal text-muted">{customer.billingAddress.split('\n')[0]}</span>}
+          </>
+        }
+      >
+        <CustomerFields value={customer} onChange={change} errors={fieldErrors} />
+      </Disclosure>
     </Card>
   )
 })

@@ -12,15 +12,18 @@ interface DialogProps {
   children?: ReactNode
   footer?: ReactNode
   size?: 'md' | 'lg'
+  /** For forms: a click outside must not lose what was typed. */
+  isForm?: boolean
 }
 
-export function Dialog({ open, onClose, title, description, children, footer, size = 'md' }: DialogProps) {
+export function Dialog({ open, onClose, title, description, children, footer, size = 'md', isForm }: DialogProps) {
   return (
     <Radix.Root open={open} onOpenChange={(next) => !next && onClose()}>
       <Radix.Portal>
         <Radix.Overlay className="fixed inset-0 z-40 bg-slate-900/40" />
         <Radix.Content
           {...(description ? {} : { 'aria-describedby': undefined })}
+          onInteractOutside={(event) => isForm && event.preventDefault()}
           className={cn(
             'fixed top-1/2 left-1/2 z-50 flex max-h-[92dvh] w-[calc(100vw-1.5rem)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-xl border bg-white shadow-xl',
             size === 'lg' ? 'max-w-3xl' : 'max-w-lg',

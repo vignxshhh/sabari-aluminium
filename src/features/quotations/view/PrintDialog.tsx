@@ -5,6 +5,7 @@ import { toast } from 'sonner'
 import { MarginFields, marginText, parseMargins } from '@/components/MarginFields'
 import { Button } from '@/components/ui/button'
 import { Dialog } from '@/components/ui/dialog'
+import { Disclosure } from '@/components/ui/disclosure'
 import { PRINT_MODES, type PrintMode } from '@/domain/company'
 import { printPdf, renderCalibration } from '@/pdf/render'
 import type { Quotation } from '../api'
@@ -44,8 +45,17 @@ export function PrintDialog({ quotation, settings, mode, onMode, onClose }: Prin
       <fieldset className="space-y-2">
         <legend className="mb-2 font-medium">Paper in the printer</legend>
         {(Object.keys(PRINT_MODES) as PrintMode[]).map((value) => (
-          <label key={value} className="flex cursor-pointer items-start gap-3 rounded-lg border p-3 has-checked:border-secondary has-checked:bg-teal-50">
-            <input type="radio" name="print-mode" className="mt-0.5 size-4 accent-secondary" checked={mode === value} onChange={() => onMode(value)} />
+          <label
+            key={value}
+            className="flex cursor-pointer items-start gap-3 rounded-lg border p-3 has-checked:border-secondary has-checked:bg-teal-50"
+          >
+            <input
+              type="radio"
+              name="print-mode"
+              className="mt-0.5 size-4 accent-secondary"
+              checked={mode === value}
+              onChange={() => onMode(value)}
+            />
             <span>
               <span className="block font-medium">{PRINT_MODES[value].label}</span>
               <span className="text-[13px] text-muted">{PRINT_MODES[value].hint}</span>
@@ -79,9 +89,8 @@ function Alignment({ print, mode, hasOwn, saveOwn, clearOwn }: AlignmentProps) {
   const nextMargins = parseMargins(next)
   const test = useMutation({ mutationFn: async () => printPdf(await renderCalibration(margins!)) })
   return (
-    <details className="mt-4">
-      <summary className="cursor-pointer font-medium text-secondary">Adjust to fit the letterhead</summary>
-      <div className="mt-3 space-y-4">
+    <Disclosure className="mt-4" summary="Adjust to fit the letterhead">
+      <div className="space-y-4">
         <MarginFields legend={mode === 'letterhead_first' ? 'First page' : 'Every page'} value={first} onChange={setFirst} />
         {mode === 'letterhead_first' && <MarginFields legend="Later pages" value={next} onChange={setNext} />}
         <div className="flex flex-wrap gap-2">
@@ -105,6 +114,6 @@ function Alignment({ print, mode, hasOwn, saveOwn, clearOwn }: AlignmentProps) {
           )}
         </div>
       </div>
-    </details>
+    </Disclosure>
   )
 }

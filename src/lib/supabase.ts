@@ -56,3 +56,21 @@ export function containsFilter(columns: string[], text: string): string {
   const quoted = `"${pattern.replace(/[\\"]/g, '\\$&')}"`
   return columns.map((column) => `${column}.ilike.${quoted}`).join(',')
 }
+
+export interface Page<T> {
+  rows: T[]
+  total: number
+  page: number
+}
+
+interface RangeQuery {
+  range(from: number, to: number): PromiseLike<{ data: unknown; error: ServiceError | null; count: number | null }>
+}
+
+/** Loads one page of a list. A page past the end, such as after deleting its last row, shows the first page. */
+export async function fetchPage<T>(build: () => RangeQuery, page: number, size: number): Promise<Page<T>> {
+  const reply = await build().range((page - 1) * size, page * size - 1)
+  if (page > 1 && (reply.error?.code === 'PGRST103' || (!reply.error && !(reply.data as T[]).length))) return fetchPage(build, 1, size)
+  if (reply.error) throw toAppError(reply.error)
+  return { rows: reply.data as T[], total: reply.count ?? 0, page }
+}

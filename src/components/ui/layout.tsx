@@ -100,7 +100,7 @@ export function SearchInput({ className, ...props }: ComponentProps<'input'> & {
 }
 
 export const Table = ({ children, label }: { children: ReactNode; label: string }) => (
-  <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={label}>
+  <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label={label}>
     <table className="w-full text-left">{children}</table>
   </div>
 )

@@ -50,7 +50,7 @@ PDF preview, status, actions and list of revisions. Any revision can be opened a
 
 - **Quotations:** filters above the table, sortable columns, 20 per page, actions menu on each row, archived hidden by default
 - **Customers:** search, Add customer, CSV export (admin); the detail page shows quotation history and Create quotation
-- **Products:** search, category and active filters; edit in a side panel
+- **Products:** search, category and active filters; edit in a dialog
 - **Templates:** edit, duplicate and archive
 
 ## Dashboard

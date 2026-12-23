@@ -3,6 +3,7 @@ import { memo, useCallback, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Combobox } from '@/components/ui/combobox'
 import { useConfirm } from '@/components/ui/dialog'
+import { Disclosure } from '@/components/ui/disclosure'
 import { Field, Select, Textarea } from '@/components/ui/form'
 import { ActionMenu } from '@/components/ui/menu'
 import { calculateRow } from '@/domain/calculations'
@@ -62,8 +63,7 @@ export const GroupEditor = memo(function GroupEditor({ group, index, count, roun
   const patch = (values: Partial<QuotationGroup>) => update((current) => ({ ...current, ...values }))
 
   const changeRow = useCallback(
-    (rowId: string, values: Partial<QuotationRow>) =>
-      update((current) => ({ ...current, rows: patchById(current.rows, rowId, values) })),
+    (rowId: string, values: Partial<QuotationRow>) => update((current) => ({ ...current, rows: patchById(current.rows, rowId, values) })),
     [update],
   )
   const addRow = useCallback(() => {
@@ -117,8 +117,7 @@ export const GroupEditor = memo(function GroupEditor({ group, index, count, roun
       ...(!current.productName && product && { productId: product.id, productName: product.product_name }),
       ...described(fullSpecifications(template.specifications), template.description),
       pricingMethod: template.pricing_method ?? current.pricingMethod,
-      rows:
-        template.rate === null ? current.rows : current.rows.map((row) => ({ ...row, rate: rateText(template.rate) })),
+      rows: template.rate === null ? current.rows : current.rows.map((row) => ({ ...row, rate: rateText(template.rate) })),
     }))
   }
   const changeMethod = (pricingMethod: PricingMethod) => {
@@ -136,9 +135,7 @@ export const GroupEditor = memo(function GroupEditor({ group, index, count, roun
   const typed = group.productName.trim().toLowerCase()
   const selected = products.data?.some((product) => product.product_name.toLowerCase() === typed)
   const productOptions = (products.data ?? []).filter(
-    (product) =>
-      product.is_active &&
-      (selected || `${product.product_name} ${product.category}`.toLowerCase().includes(typed)),
+    (product) => product.is_active && (selected || `${product.product_name} ${product.category}`.toLowerCase().includes(typed)),
   )
   const category = products.data?.find((product) => product.id === group.productId)?.category
   const activeTemplates = (templates.data ?? []).filter((template) => template.is_active)
@@ -153,7 +150,13 @@ export const GroupEditor = memo(function GroupEditor({ group, index, count, roun
   return (
     <section aria-label={name} className={cn('rounded-xl border bg-white shadow-xs', hasErrors && 'border-danger')}>
       <div className="flex items-center gap-2 border-b px-3 py-2 sm:px-4">
-        <Button variant="ghost" size="icon" aria-label={collapsed ? `Expand ${name}` : `Collapse ${name}`} aria-expanded={!collapsed} onClick={() => setCollapsed(!collapsed)}>
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label={collapsed ? `Expand ${name}` : `Collapse ${name}`}
+          aria-expanded={!collapsed}
+          onClick={() => setCollapsed(!collapsed)}
+        >
           {collapsed ? <ChevronRight /> : <ChevronDown />}
         </Button>
         <h2 className="min-w-0 flex-1 truncate font-semibold">
@@ -253,21 +256,18 @@ export const GroupEditor = memo(function GroupEditor({ group, index, count, roun
             </Field>
           </div>
 
-          <details>
-            <summary className="cursor-pointer font-medium text-secondary">Material specifications</summary>
-            <div className="mt-3">
-              <SpecificationFields
-                value={group.specifications}
-                onChange={(specifications) =>
-                  update((current) => ({
-                    ...current,
-                    specifications,
-                    description: current.descriptionEdited ? current.description : buildDescription(specifications),
-                  }))
-                }
-              />
-            </div>
-          </details>
+          <Disclosure summary="Material specifications">
+            <SpecificationFields
+              value={group.specifications}
+              onChange={(specifications) =>
+                update((current) => ({
+                  ...current,
+                  specifications,
+                  description: current.descriptionEdited ? current.description : buildDescription(specifications),
+                }))
+              }
+            />
+          </Disclosure>
 
           <div>
             <Field
@@ -292,7 +292,10 @@ export const GroupEditor = memo(function GroupEditor({ group, index, count, roun
           </div>
 
           <div>
-            <div className={cn('hidden gap-x-3 border-b pb-2 text-xs font-semibold text-muted md:grid', ROW_GRID[group.pricingMethod])} aria-hidden>
+            <div
+              className={cn('hidden gap-x-3 border-b pb-2 text-xs font-semibold text-muted md:grid', ROW_GRID[group.pricingMethod])}
+              aria-hidden
+            >
               <span>#</span>
               {HEADINGS[group.pricingMethod].map((heading) => (
                 <span key={heading}>{heading}</span>

@@ -1,4 +1,3 @@
-import { useQueryClient } from '@tanstack/react-query'
 import { Download, MessageCircle, Pencil, Printer } from 'lucide-react'
 import { type ReactNode, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
@@ -11,10 +10,8 @@ import { PRINT_MODES, type PrintMode } from '@/domain/company'
 import { formatINR } from '@/domain/currency'
 import { useCompany } from '@/features/settings/api'
 import { formatDate, formatDateTime, todayInIndia } from '@/lib/dates'
-import { pdfFileName } from '@/pdf/fileName'
-import { downloadBlob } from '@/pdf/render'
 import { type Quotation, useQuotation, useRevisions } from '../api'
-import { createQuotationPdf, useQuotationPdf } from '../usePdf'
+import { useDownloadPdf, useQuotationPdf, withCompany } from '../usePdf'
 import { usePrintSettings } from '../usePrintSettings'
 import { useQuotationActions } from '../useQuotationActions'
 import { PdfPreview } from './PdfPreview'
@@ -41,22 +38,17 @@ const effectiveStatus = ({ status, valid_until }: Quotation) =>
 /** `?revision=n` shows an earlier issued version; `?open=print` or `?open=share` opens that dialog. */
 function QuotationView({ current, company }: { current: Quotation; company: Quotation['content']['company'] }) {
   const navigate = useNavigate()
-  const queryClient = useQueryClient()
   const [params, setParams] = useSearchParams()
   const revisions = useRevisions(current.id)
   const settings = usePrintSettings()
   const { print } = settings
   const menuFor = useQuotationActions(() => navigate('/quotations', { replace: true }))
   const [mode, setMode] = useState<PrintMode>(() => (params.get('open') === 'print' ? print.letterheadMode : 'plain'))
-  const [downloading, setDownloading] = useState(false)
+  const download = useDownloadPdf()
 
   const wanted = params.get('revision')
   const old = wanted === null ? undefined : revisions.data?.find((item) => String(item.revision_number) === wanted)
-  const quotation = useMemo((): Quotation => {
-    if (old) return old.snapshot
-    // A draft always shows the present company details; an issued quotation keeps its own.
-    return current.status === 'draft' ? { ...current, content: { ...current.content, company } } : current
-  }, [old, current, company])
+  const quotation = useMemo(() => old?.snapshot ?? withCompany(current, company), [old, current, company])
 
   const dialog = params.get('open')
   const setDialog = (name: 'print' | 'share' | null) =>
@@ -75,19 +67,6 @@ function QuotationView({ current, company }: { current: Quotation; company: Quot
   const pdf = useQuotationPdf(quotation, { mode, print, showReserved: mode !== 'plain' }, wanted === null || revisions.isFetched)
   const { content } = quotation
   const status = effectiveStatus(quotation)
-
-  const download = async () => {
-    setDownloading(true)
-    try {
-      const { blob } = await createQuotationPdf(queryClient, quotation, { mode: 'plain', print })
-      downloadBlob(blob, pdfFileName(quotation.quotation_number, content.customer.name, quotation.revision_number))
-    } catch {
-      // The preview shows the same problem with a Try again button.
-      void pdf.refetch()
-    } finally {
-      setDownloading(false)
-    }
-  }
 
   return (
     <>
@@ -135,7 +114,7 @@ function QuotationView({ current, company }: { current: Quotation; company: Quot
               <StatusBadge status={status} />
             </div>
             <div className="grid gap-2">
-              <Button loading={downloading} onClick={download}>
+              <Button loading={download.isPending} onClick={() => download.mutate(quotation)}>
                 <Download /> Download PDF
               </Button>
               <Button variant="outline" onClick={openPrint}>

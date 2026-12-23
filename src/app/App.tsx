@@ -90,6 +90,11 @@ const page = (load: () => Promise<Record<string, unknown>>, name: string) =>
 
 const Dashboard = page(() => import('@/features/dashboard/DashboardPage'), 'DashboardPage')
 
+const Quotations = page(() => import('@/features/quotations/list/QuotationsPage'), 'QuotationsPage')
+const Customers = page(() => import('@/features/customers/CustomersPage'), 'CustomersPage')
+const Customer = page(() => import('@/features/customers/CustomerPage'), 'CustomerPage')
+const Products = page(() => import('@/features/products/ProductsPage'), 'ProductsPage')
+const Templates = page(() => import('@/features/products/TemplatesPage'), 'TemplatesPage')
 const Quotation = page(() => import('@/features/quotations/view/QuotationPage'), 'QuotationPage')
 const QuotationEditor = page(() => import('@/features/quotations/builder/QuotationEditorPage'), 'QuotationEditorPage')
 
@@ -104,9 +109,14 @@ const router = createBrowserRouter([
         element: <RequireUser />,
         children: [
           { path: '/', element: <Dashboard /> },
+          { path: '/quotations', element: <Quotations /> },
           { path: '/quotations/new', element: <QuotationEditor /> },
           { path: '/quotations/:id', element: <Quotation /> },
           { path: '/quotations/:id/edit', element: <QuotationEditor /> },
+          { path: '/customers', element: <Customers /> },
+          { path: '/customers/:id', element: <Customer /> },
+          { path: '/products', element: <Products /> },
+          { path: '/templates', element: <Templates /> },
           { element: <RequireAdmin />, children: [] },
           {
             path: '*',

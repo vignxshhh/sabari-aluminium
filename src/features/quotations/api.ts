@@ -1,7 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { CompanySnapshot } from '@/domain/company'
 import type { QuotationContent, QuotationStatus, StoredStatus } from '@/domain/types'
-import { AppError, containsFilter, supabase, unwrap } from '@/lib/supabase'
+import { AppError, containsFilter, fetchPage, supabase, unwrap } from '@/lib/supabase'
 
 export type SavedContent = QuotationContent & { company: CompanySnapshot }
 
@@ -122,31 +122,31 @@ export interface QuotationFilters {
 
 export const QUOTATION_PAGE_SIZE = 20
 
+/** The list with its filters and sorting, also used for the CSV export. */
+export function listQuery(filters: Omit<QuotationFilters, 'page'>) {
+  let query = supabase
+    .from('quotation_list')
+    .select('*', { count: 'exact' })
+    .order(filters.sort, { ascending: filters.ascending })
+    .order('id')
+  query = filters.archived ? query.not('archived_at', 'is', null) : query.is('archived_at', null)
+  if (filters.search.trim()) {
+    query = query.or(containsFilter(['quotation_number', 'customer_name', 'project_name'], filters.search))
+  }
+  if (filters.status) query = query.eq('status', filters.status)
+  if (filters.from) query = query.gte('quotation_date', filters.from)
+  if (filters.to) query = query.lte('quotation_date', filters.to)
+  if (filters.min) query = query.gte('grand_total', filters.min)
+  if (filters.max) query = query.lte('grand_total', filters.max)
+  if (filters.customerId) query = query.eq('customer_id', filters.customerId)
+  return query
+}
+
 export const useQuotationList = (filters: QuotationFilters) =>
   useQuery({
     queryKey: ['quotations', 'list', filters],
     placeholderData: keepPreviousData,
-    queryFn: async () => {
-      const { page } = filters
-      let query = supabase
-        .from('quotation_list')
-        .select('*', { count: 'exact' })
-        .order(filters.sort, { ascending: filters.ascending })
-        .order('id')
-        .range((page - 1) * QUOTATION_PAGE_SIZE, page * QUOTATION_PAGE_SIZE - 1)
-      query = filters.archived ? query.not('archived_at', 'is', null) : query.is('archived_at', null)
-      if (filters.search.trim()) {
-        query = query.or(containsFilter(['quotation_number', 'customer_name', 'project_name'], filters.search))
-      }
-      if (filters.status) query = query.eq('status', filters.status)
-      if (filters.from) query = query.gte('quotation_date', filters.from)
-      if (filters.to) query = query.lte('quotation_date', filters.to)
-      if (filters.min) query = query.gte('grand_total', filters.min)
-      if (filters.max) query = query.lte('grand_total', filters.max)
-      if (filters.customerId) query = query.eq('customer_id', filters.customerId)
-      const reply = await query
-      return { rows: await unwrap<QuotationListItem[]>(Promise.resolve(reply)), total: reply.count ?? 0 }
-    },
+    queryFn: () => fetchPage<QuotationListItem>(() => listQuery(filters), filters.page, QUOTATION_PAGE_SIZE),
   })
 
 /** Refreshes everything that shows quotation figures. */

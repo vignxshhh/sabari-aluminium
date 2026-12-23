@@ -1,7 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { CustomerDetails } from '@/domain/types'
 import { normalisePhone } from '@/domain/validation'
-import { containsFilter, supabase, unwrap } from '@/lib/supabase'
+import { containsFilter, fetchPage, supabase, unwrap } from '@/lib/supabase'
 
 export interface Customer {
   id: string
@@ -108,22 +108,21 @@ export const useCustomer = (id: string | null | undefined) =>
 
 export const CUSTOMER_PAGE_SIZE = 20
 
+export function customerListQuery(search: string, archived: boolean) {
+  const query = supabase
+    .from('customer_summary')
+    .select('*', { count: 'exact' })
+    .eq('is_archived', archived)
+    .order('customer_name')
+    .order('id')
+  return search.trim() ? query.or(containsFilter(SEARCH_COLUMNS, search)) : query
+}
+
 export const useCustomerList = (search: string, archived: boolean, page: number) =>
   useQuery({
     queryKey: ['customers', 'list', search, archived, page],
     placeholderData: keepPreviousData,
-    queryFn: async () => {
-      let query = supabase
-        .from('customer_summary')
-        .select('*', { count: 'exact' })
-        .eq('is_archived', archived)
-        .order('customer_name')
-        .order('id')
-        .range((page - 1) * CUSTOMER_PAGE_SIZE, page * CUSTOMER_PAGE_SIZE - 1)
-      if (search.trim()) query = query.or(containsFilter(SEARCH_COLUMNS, search))
-      const reply = await query
-      return { rows: await unwrap<CustomerSummary[]>(Promise.resolve(reply)), total: reply.count ?? 0 }
-    },
+    queryFn: () => fetchPage<CustomerSummary>(() => customerListQuery(search, archived), page, CUSTOMER_PAGE_SIZE),
   })
 
 export function useSaveCustomer() {

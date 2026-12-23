@@ -1,4 +1,5 @@
 import { memo } from 'react'
+import { Disclosure } from '@/components/ui/disclosure'
 import { Field, Input, Select } from '@/components/ui/form'
 import { Card } from '@/components/ui/layout'
 import { STATUS_LABELS } from '@/domain/options'
@@ -42,18 +43,23 @@ export const DetailsSection = memo(function DetailsSection({ number, status, onS
           )}
         </Field>
       </div>
-      <details className="mt-4" open={Boolean(errors.validUntil) || undefined}>
-        <summary className="cursor-pointer font-medium text-secondary">
-          Validity, project and reference
-          <span className="ml-2 font-normal text-muted">{details.projectName}</span>
-        </summary>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+      <Disclosure
+        className="mt-4"
+        openWhen={Boolean(errors.validUntil)}
+        summary={
+          <>
+            Validity, project and reference
+            <span className="ml-2 font-normal text-muted">{details.projectName}</span>
+          </>
+        }
+      >
+        <div className="grid gap-4 sm:grid-cols-2">
           {input('validUntil', 'Valid until', 'date')}
           {input('projectName', 'Project name')}
           {input('referenceNumber', 'Reference number')}
           {input('preparedBy', 'Prepared by')}
         </div>
-      </details>
+      </Disclosure>
     </Card>
   )
 })
