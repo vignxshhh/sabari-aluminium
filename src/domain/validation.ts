@@ -125,9 +125,6 @@ function checkAlways(content: QuotationContent, add: AddIssue) {
   if (content.discount.type === 'percent' && discount.gt(100)) {
     add(['discount', 'value'], 'Discount cannot be more than 100%')
   }
-  if (content.discount.type === 'fixed' && discount.gt(calculateQuotation(content).base)) {
-    add(['discount', 'value'], 'Discount cannot be more than the quotation amount')
-  }
   if (content.gst.mode !== 'none' && toDecimal(content.gst.rate).gt(100)) {
     add(['gst', 'rate'], 'GST rate cannot be more than 100%')
   }
@@ -137,6 +134,12 @@ function checkAlways(content: QuotationContent, add: AddIssue) {
 function checkComplete(content: QuotationContent, add: AddIssue) {
   if (!content.customer.name.trim()) add(['customer', 'name'], 'Enter the customer name')
   if (!content.groups.length) add(['groups'], 'Add at least one product')
+  if (
+    content.discount.type === 'fixed' &&
+    toDecimal(content.discount.value).gt(calculateQuotation(content).base)
+  ) {
+    add(['discount', 'value'], 'Discount cannot be more than the quotation amount')
+  }
 
   content.groups.forEach((group, g) => {
     if (!group.productName.trim()) add(['groups', g, 'productName'], 'Enter the product name')

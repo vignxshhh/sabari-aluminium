@@ -7,7 +7,7 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 - [ ] AUTH-1 (P3) Email and password login, logout, session kept after closing the browser
 - [ ] AUTH-2 (P3) Forgot password and password reset
 - [ ] AUTH-3 (P3) Pages unavailable without login
-- [ ] AUTH-4 (P2) Admin and Employee roles enforced by the database
+- [x] AUTH-4 (P2) Admin and Employee roles enforced by the database
 - [ ] AUTH-5 (P7) Admin can change staff roles and deactivate staff; **changed:** logins are created in Supabase (D-09)
 
 ## Layout and usability (§4, §5, §31)
@@ -21,7 +21,7 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 
 ## Quotation details (§9)
 
-- [ ] QUO-1 (P2) Unique automatic number such as SA-2026-0001, safe with simultaneous users; **changed:** issued on first save (D-01)
+- [x] QUO-1 (P2) Unique automatic number such as SA-2026-0001, safe with simultaneous users; **changed:** issued on first save (D-01)
 - [ ] QUO-2 (P7) Prefix, padding, and calendar-year, financial-year or continuous numbering configurable
 - [ ] QUO-3 (P4) Date defaults to today in India and is editable
 - [ ] QUO-4 (P4) Optional valid-until, project name and reference number
@@ -37,12 +37,12 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 
 ## Products (§11)
 
-- [ ] PRD-1 (P2) Thirteen preconfigured categories
+- [x] PRD-1 (P2) Thirteen preconfigured categories
 - [ ] PRD-2 (P6) Add, edit, search, deactivate and reactivate products
 - [ ] PRD-3 (P6) Name, category, description, pricing method, rate, specifications, colour, finish, optional image, status, dates
 - [ ] PRD-4 (P4) Selecting a product fills in description, specifications and rate, all still editable
-- [ ] PRD-5 (P2) Product changes never affect saved quotations
-- [ ] PRD-6 (P2) Products are deactivated, never deleted
+- [x] PRD-5 (P2) Product changes never affect saved quotations
+- [x] PRD-6 (P2) Products are deactivated, never deleted
 
 ## Material specifications and templates (§12, §13)
 
@@ -53,7 +53,7 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 - [ ] TPL-1 (P6) Create, edit, duplicate and archive templates, linked to a category
 - [ ] TPL-2 (P4) Apply a template in a quotation without changing the original
 - [ ] TPL-4 (P6) A template can store a product, pricing method and rate
-- [ ] TPL-3 (P2) Preloaded "Standard White Aluminium Sliding Window" template
+- [x] TPL-3 (P2) Preloaded "Standard White Aluminium Sliding Window" template
 
 ## Measurements and pricing (§14 to §17)
 
@@ -84,7 +84,7 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 
 - [ ] TRM-1 (P7) Reusable terms list managed in Settings
 - [ ] TRM-2 (P4) Select, edit, reorder and remove terms per quotation
-- [ ] TRM-3 (P2) No terms printed by default; no percentages or warranty periods supplied
+- [x] TRM-3 (P2) No terms printed by default; no percentages or warranty periods supplied
 
 ## PDF and printing (§20, §21)
 
@@ -116,7 +116,7 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 - [ ] HIS-2 (P6) Filter by customer, number, date range, status and amount; sorting; pagination
 - [ ] HIS-3 (P6) View, edit, duplicate, download, print, share, change status, archive, and delete where allowed
 - [ ] HIS-4 (P6) Coloured statuses; **changed:** Expired is worked out automatically (D-04)
-- [ ] HIS-5 (P2) Editing updates the same record
+- [x] HIS-5 (P2) Editing updates the same record
 - [ ] HIS-6 (P2) Issued versions kept as revisions, viewable from P6
 
 ## Customers (§24)
@@ -125,7 +125,7 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 - [ ] CRM-2 (P6) Add, edit, search, view, archive
 - [ ] CRM-3 (P6) Quotation history, and create a quotation from the customer page
 - [ ] CRM-4 (P6) Possible-duplicate warning
-- [ ] CRM-5 (P2) Archiving a customer leaves quotations untouched
+- [x] CRM-5 (P2) Archiving a customer leaves quotations untouched
 
 ## Dashboard (§7)
 
@@ -145,22 +145,22 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 
 ## Data integrity, security and reliability (§27 to §30)
 
-- [ ] INT-1 (P2) Snapshots of customer, company, product, prices, tax and terms
-- [ ] INT-2 (P2) A quotation saves completely or not at all
-- [ ] INT-3 (P2) Database recalculates totals before accepting a save
-- [ ] INT-4 (P2) Branding files used by old quotations are retained
-- [ ] SEC-1 (P2) Database security policies on every table and file bucket
+- [x] INT-1 (P2) Snapshots of customer, company, product, prices, tax and terms
+- [x] INT-2 (P2) A quotation saves completely or not at all
+- [x] INT-3 (P2) Database recalculates totals before accepting a save
+- [x] INT-4 (P2) Branding files used by old quotations are retained
+- [x] SEC-1 (P2) Database security policies on every table and file bucket
 - [ ] SEC-2 (P7) Upload type and size checks
 - [x] SEC-3 (P0) No secrets in code; `.env.example` provided
 - [ ] VAL-1 (P4) All validation rules, with clear messages
 - [ ] VAL-2 (P4) Incomplete quotations can be saved as drafts
 - [ ] REL-1 (P4) Unsaved work recovered after a crash or network failure
-- [ ] REL-2 (P2) Double clicks and retries never create duplicates
-- [ ] REL-3 (P2) Two people editing the same quotation cannot overwrite each other silently
+- [x] REL-2 (P2) Double clicks and retries never create duplicates
+- [x] REL-3 (P2) Two people editing the same quotation cannot overwrite each other silently
 
 ## Delivery (§32, §34, §36)
 
 - [ ] DEL-1 (P8) README with setup, run and deployment steps
-- [ ] DEL-2 (P2) Database migrations and starting data
+- [x] DEL-2 (P2) Database migrations and starting data
 - [ ] DEL-3 (P8) All tests run, results reported honestly
 - [ ] DEL-4 (P8) Known limitations listed
