@@ -5,7 +5,7 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 ## Login and users (§6)
 
 - [x] AUTH-1 (P3) Email and password login, logout, session kept after closing the browser
-- [ ] AUTH-2 (P3) Forgot password and password reset
+- [x] AUTH-2 (P3) Forgot password and password reset
 - [x] AUTH-3 (P3) Pages unavailable without login
 - [x] AUTH-4 (P2) Admin and Employee roles enforced by the database
 - [ ] AUTH-5 (P7) Admin can change staff roles and deactivate staff; **changed:** logins are created in Supabase (D-09)
@@ -88,27 +88,27 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 
 ## PDF and printing (§20, §21)
 
-- [ ] PDF-1 (P5) Real A4 PDF with selectable text, embedded fonts and a correct ₹ symbol
-- [ ] PDF-2 (P5) Letterhead header with logo, optional right-hand artwork, name, address, phones, GSTIN, email and separator; marked placeholder if no logo
-- [ ] PDF-3 (P5) Quotation, customer, address, site and project details
-- [ ] PDF-4 (P5) Each group: heading, description, specification bullets and price table
-- [ ] PDF-5 (P5) Correct columns for each pricing method
-- [ ] PDF-6 (P5) Totals and words; unused rows hidden
-- [ ] PDF-7 (P5) Terms, closing, signature, signatory and optional page numbers
-- [ ] PDF-8 (P5) Plain A4 mode
-- [ ] PDF-9 (P5) Letterhead on page 1 only or on every page, with separate saved margins for first and later pages
-- [ ] PDF-10 (P5) Preview shows the reserved header space
-- [ ] PDF-11 (P5) Calibration test page
-- [ ] PDF-12 (P5) Clean page breaks: rows not split, table headers repeated, total and signature kept together where possible
+- [x] PDF-1 (P5) Real A4 PDF with selectable text, embedded fonts and a correct ₹ symbol
+- [x] PDF-2 (P5) Letterhead header with logo, optional right-hand artwork, name, address, phones, GSTIN, email and separator; marked placeholder if no logo
+- [x] PDF-3 (P5) Quotation, customer, address, site and project details
+- [x] PDF-4 (P5) Each group: heading, description, specification bullets and price table
+- [x] PDF-5 (P5) Correct columns for each pricing method
+- [x] PDF-6 (P5) Totals and words; unused rows hidden
+- [x] PDF-7 (P5) Terms, closing, signature, signatory and optional page numbers
+- [x] PDF-8 (P5) Plain A4 mode
+- [x] PDF-9 (P5) Letterhead on page 1 only or on every page, with separate saved margins for first and later pages
+- [x] PDF-10 (P5) Preview shows the reserved header space
+- [x] PDF-11 (P5) Calibration test page
+- [x] PDF-12 (P5) Clean page breaks: rows not split, table headers repeated, total and signature kept together where possible
 
 ## Quotation actions (§22)
 
 - [x] ACT-1 (P4) Save Draft, Save Quotation, Cancel
-- [ ] ACT-2 (P5) Preview, Download, Print
-- [ ] ACT-3 (P5) WhatsApp share with honest fallback and a copyable message
+- [x] ACT-2 (P5) Preview, Download, Print
+- [x] ACT-3 (P5) WhatsApp share with honest fallback and a copyable message
 - [ ] ACT-4 (P6) Duplicate, giving a new number and Draft status
 - [x] ACT-5 (P4) Warning before leaving unsaved work
-- [ ] ACT-6 (P5) File name from number and customer name
+- [x] ACT-6 (P5) File name from number and customer name
 
 ## All Quotations (§23)
 
@@ -117,7 +117,7 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 - [ ] HIS-3 (P6) View, edit, duplicate, download, print, share, change status, archive, and delete where allowed
 - [ ] HIS-4 (P6) Coloured statuses; **changed:** Expired is worked out automatically (D-04)
 - [x] HIS-5 (P2) Editing updates the same record
-- [ ] HIS-6 (P2) Issued versions kept as revisions, viewable from P6
+- [x] HIS-6 (P2) Issued versions kept as revisions, viewable from P6
 
 ## Customers (§24)
 

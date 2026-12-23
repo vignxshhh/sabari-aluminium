@@ -21,11 +21,11 @@ There is no separate application server. The database enforces permissions and r
 ## Technology
 
 - **App:** React, TypeScript, Vite, React Router
-- **Styling:** Tailwind CSS, shadcn/ui, Lucide icons, Inter (bundled)
-- **Forms:** React Hook Form with Zod
+- **Styling:** Tailwind CSS, Radix UI, Lucide icons, Inter (bundled)
+- **Forms:** React state checked with Zod
 - **Data:** Supabase client with TanStack Query
 - **Arithmetic:** Decimal.js
-- **PDF:** @react-pdf/renderer
+- **PDF:** jsPDF with a small layout file, `src/pdf/flow.ts`
 - **Charts:** Recharts, loaded only on the dashboard
 - **Tests:** Vitest, and PGlite (PostgreSQL running inside the tests, so Docker is not needed)
 
@@ -79,7 +79,7 @@ Because the ID is fixed in step 1, retrying the same save cannot create a duplic
 ## State
 
 - **Saved data:** TanStack Query
-- **Form being edited:** React Hook Form
+- **Form being edited:** React state, with a recovery copy in the browser
 - **List filters:** the page address, so Back and refresh work
 - **Logged-in user:** one small React context
 

@@ -90,6 +90,7 @@ const page = (load: () => Promise<Record<string, unknown>>, name: string) =>
 
 const Dashboard = page(() => import('@/features/dashboard/DashboardPage'), 'DashboardPage')
 
+const Quotation = page(() => import('@/features/quotations/view/QuotationPage'), 'QuotationPage')
 const QuotationEditor = page(() => import('@/features/quotations/builder/QuotationEditorPage'), 'QuotationEditorPage')
 
 const router = createBrowserRouter([
@@ -104,6 +105,7 @@ const router = createBrowserRouter([
         children: [
           { path: '/', element: <Dashboard /> },
           { path: '/quotations/new', element: <QuotationEditor /> },
+          { path: '/quotations/:id', element: <Quotation /> },
           { path: '/quotations/:id/edit', element: <QuotationEditor /> },
           { element: <RequireAdmin />, children: [] },
           {

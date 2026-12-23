@@ -34,6 +34,10 @@ The owner answered the open questions and asked for the build to proceed on 23/1
 
 **D-15 Restore only adds missing records.** It never overwrites existing data, so a wrong backup file cannot damage current work.
 
+**D-16 Plain React state instead of React Hook Form.** The quotation form is one nested object with live totals, reordering and a recovery copy. Plain state with Zod handles that directly, with one library fewer.
+
+**D-17 jsPDF instead of React PDF.** Letterhead printing needs different margins on the first and later pages, with table headings repeated. A small layout file (`src/pdf/flow.ts`) on jsPDF gives exact control. Trade-off: the font (Noto Sans) covers English, ₹ and common symbols but not Tamil. The app warns when text cannot be printed.
+
 ## Alternatives considered for the overall design
 
 - **React app + Supabase (chosen):** no server to maintain; login, database and files in one service.

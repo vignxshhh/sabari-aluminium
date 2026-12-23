@@ -4,11 +4,11 @@ One PDF is used for preview, download, print and sharing. It is a typed version 
 
 ## Page
 
-A4 portrait, white, black or dark navy text. The bundled fonts must include ₹, ′, ″ and ×. Text is selectable.
+A4 portrait, white, black or dark navy text. The bundled fonts must include ₹, ′, ″ and ×. Text is selectable. Common symbols the font lacks are swapped (≤ prints as <=). Anything else it lacks, such as Tamil or emoji, prints as ? and the app warns the user.
 
 ## Contents, top to bottom
 
-1. **Header (plain A4 mode only):** if a full letterhead image is uploaded, it is used on its own. Otherwise: logo left, company name centre, optional artwork right, then address, phones, optional GSTIN and email, and a line. A missing logo shows a box marked "Logo placeholder".
+1. **Header (plain A4 mode only):** if a full letterhead image is uploaded, it is used on its own. Otherwise: logo left, company name centre, optional artwork right, then address, phones, optional GSTIN and email, and a line. Images shrink to fit their space and never cover text. A missing logo shows a box marked "Logo placeholder".
 2. **QUOTATION** heading, number with revision if any, date and optional valid-until
 3. **To:** customer name and address, then site address, project and reference if entered
 4. **Each product group:** heading, description, specification bullets, price table, and subtotal when there is more than one group
@@ -36,7 +36,7 @@ Location and remarks appear in small text under the size. Table amounts omit `.0
 - Grand total, words and signature stay together where they fit.
 - Long descriptions and terms continue on the next page and are never cut off.
 
-Repeating table headers is the main technical risk in the PDF library, so it is proven first in P5.
+If the terms are too long to share a page with the total, the total stays whole and the signature stays with the last term.
 
 ## Plain A4 mode
 
@@ -51,6 +51,7 @@ In both:
 
 - No digital header or logo.
 - Separate top, bottom, left and right margins in millimetres for the first page and later pages.
+- Page numbers and the repeated quotation number stay inside the margins, clear of the letterhead.
 - Preview shades the reserved header area; the shading is never printed.
 
 ## Print preferences

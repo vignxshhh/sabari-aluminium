@@ -151,6 +151,10 @@ export function QuotationForm({ start, company, draftSlot }: QuotationFormProps)
       })
       return
     }
+    const unlock = () => {
+      busy.current = false
+      setSaving(null)
+    }
     busy.current = true
     setSaving(action)
     setProblem(undefined)
@@ -165,15 +169,14 @@ export function QuotationForm({ start, company, draftSlot }: QuotationFormProps)
       setBase({ version: saved.version, isRevision: false })
       if (action === 'draft') setStatus('draft')
       toast.success(`${saved.quotation_number} saved`)
-      navigate(action === 'draft' ? `/quotations/${saved.id}/edit` : `/quotations/${saved.id}`, {
-        replace: action === 'draft' || start.version === 0,
-      })
+      const next = action === 'draft' ? `/quotations/${saved.id}/edit` : `/quotations/${saved.id}`
+      if (next === window.location.pathname) return unlock()
+      // The form stays locked until the next page replaces it, so nothing typed meanwhile is lost.
+      navigate(next, { replace: action === 'draft' || start.version === 0 })
     } catch (error) {
       if (error instanceof AppError && error.kind === 'conflict') setConflict(true)
       else setProblem(`${(error as Error).message} Your work is still here.`)
-    } finally {
-      busy.current = false
-      setSaving(null)
+      unlock()
     }
   }
 

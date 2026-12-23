@@ -32,7 +32,7 @@ Desktop: form on the left, sticky summary and actions on the right. Phone: secti
    - A new row copies the rate from the row above.
    - Enter in the last field of the last row adds another row.
    - Row and group menus offer duplicate, move up, move down and delete.
-   - Changing the pricing method asks first if sizes would be cleared.
+   - Changing the pricing method keeps the sizes but clears rates, unless the product has a rate for that method.
    - Phones show each row as a card.
 4. **Charges, discount and GST**
 5. **Terms**

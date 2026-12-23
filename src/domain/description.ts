@@ -7,7 +7,10 @@ const FINISH_WORDS: Record<string, string> = {
   'Wood finish': 'wood-finish',
 }
 
-const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1)
+// Codes and abbreviations such as PVDF, RAL 9016 and uPVC keep their own capitals.
+const isCode = (text: string) => /^.[A-Z0-9]/.test(text)
+const lower = (text: string) => (isCode(text) ? text : text.charAt(0).toLowerCase() + text.slice(1))
+const upper = (text: string) => (isCode(text) ? text : text.charAt(0).toUpperCase() + text.slice(1))
 
 export function joinList(items: string[]): string {
   if (items.length < 2) return items.join('')
@@ -36,10 +39,27 @@ export function describeSpecifications(specs: Specifications): { lead: string; i
   return { lead, items }
 }
 
+/**
+ * The same specifications as short dashed lines for the PDF, like the handwritten quotations:
+ * sections, then glass, then accessories.
+ */
+export function specificationLines(specs: Specifications): string[] {
+  const blank = { finish: '', colour: '', track: '', sections: [], glassType: '', glassThickness: '', accessories: [], boxSize: '' }
+  const parts: Partial<Specifications>[] = [
+    { track: specs.track, sections: specs.sections, boxSize: specs.boxSize },
+    { glassType: specs.glassType, glassThickness: specs.glassThickness },
+    { accessories: specs.accessories },
+  ]
+  return parts
+    .map((part) => describeSpecifications({ ...blank, ...part }).items.join(', '))
+    .filter(Boolean)
+    .map(upper)
+}
+
 export function buildDescription(specs: Specifications): string {
   const { lead, items } = describeSpecifications(specs)
   if (!lead && !items.length) return ''
   if (!items.length) return `${lead}.`
   const list = joinList(items)
-  return lead ? `${lead} using ${list}.` : `${list.charAt(0).toUpperCase()}${list.slice(1)}.`
+  return lead ? `${lead} using ${list}.` : `${upper(list)}.`
 }
