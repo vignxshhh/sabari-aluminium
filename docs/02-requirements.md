@@ -15,9 +15,9 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 - [x] UI-1 (P3) Collapsible sidebar with the seven sections, user details and logout
 - [x] UI-2 (P3) Header with page title and Create Quotation button
 - [x] UI-3 (P3) Specified colours, Inter font, consistent components
-- [ ] UI-4 (P8) Works on desktop, tablet and phone
-- [ ] UI-5 (P8) Loading, empty, error and success states; confirmation dialogs
-- [ ] UI-6 (P8) Labels, keyboard use, visible focus, readable contrast
+- [x] UI-4 (P8) Works on desktop, tablet and phone
+- [x] UI-5 (P8) Loading, empty, error and success states; confirmation dialogs
+- [x] UI-6 (P8) Labels, keyboard use, visible focus, readable contrast
 
 ## Quotation details (§9)
 
@@ -160,7 +160,7 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 
 ## Delivery (§32, §34, §36)
 
-- [ ] DEL-1 (P8) README with setup, run and deployment steps
+- [x] DEL-1 (P8) README with setup, run and deployment steps
 - [x] DEL-2 (P2) Database migrations and starting data
-- [ ] DEL-3 (P8) All tests run, results reported honestly
-- [ ] DEL-4 (P8) Known limitations listed
+- [x] DEL-3 (P8) All tests run, results reported honestly
+- [x] DEL-4 (P8) Known limitations listed

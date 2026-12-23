@@ -68,3 +68,27 @@
 - [ ] Terms, rates and company details approved
 
 Results are reported as passed, failed or not tested. "Not tested" is never reported as passed.
+
+## Results before first release (23/12/2026)
+
+Browser checks ran in Chrome on the production build, with the hosting security headers, against a local copy of Supabase.
+
+**Passed**
+
+- 160 automated tests: calculations, validation, database, permissions, PDF, CSV and backup
+- Creating, editing, revising, duplicating, archiving and deleting quotations; filters, sorting and paging
+- Customers, products, templates, dashboard, every Settings section, CSV export
+- A backup of 157 quotations, downloaded from the app and restored into an empty database with every number and total matching
+- PDF download, preview, page breaks, both letterhead modes and the test page
+- 20 simultaneous saves received 20 different numbers
+- Connection lost during a save, then retried; unsaved work recovered after closing
+- Whole form completed using only the keyboard
+- All pages at 360, 768 and 1366 px without sideways scrolling; no accessibility problems found by axe (WCAG A and AA) at 360 and 1366 px
+- Security rules as visitor, inactive user, employee and admin; file type and size limits; no secrets in Git history or built files; no known vulnerabilities in dependencies
+
+**Not tested**
+
+- A hosted Supabase project, live hosting, and a real email service
+- A real printer and the business's letterhead (the print window was simulated)
+- Edge, Safari, and WhatsApp on a real phone (sharing was simulated)
+- A person timing a quotation against the two-minute goal

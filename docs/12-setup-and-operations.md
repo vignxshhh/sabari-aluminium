@@ -1,6 +1,6 @@
 # 12. Setup and operations
 
-These are the planned steps. Exact commands go in the main README once the app exists and they have been tested. Supabase and hosting terms change, so check current limits and prices when setting up.
+Exact setup and deployment steps are in the main [README](../README.md); this page covers running the system day to day. Supabase and hosting terms change, so check current limits and prices when setting up.
 
 ## Supabase (owner)
 

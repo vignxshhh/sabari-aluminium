@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import { Card } from '@/components/ui/layout'
 import { amountInWords } from '@/domain/amountInWords'
 import type { QuotationResult } from '@/domain/calculations'
@@ -19,9 +19,10 @@ export function SummaryCard({ content, result, actions }: { content: QuotationCo
         {row({ label: 'Products', value: String(content.groups.length) })}
         {row({ label: 'Total quantity', value: formatNumber(result.totalQuantity) })}
         {row({ label: 'Total sq.ft', value: formatNumber(result.totalArea) })}
-        <div className="my-2 border-t" />
+      </dl>
+      <dl className="mt-2 border-t pt-2">
         {totalLines(content, result).map((line, index) => (
-          <div key={index}>{row(line)}</div>
+          <Fragment key={index}>{row(line)}</Fragment>
         ))}
         {content.gst.mode === 'none' && row({ label: 'GST', value: 'Not applied' })}
         <div className="mt-2 flex items-baseline justify-between gap-3 border-t pt-3">

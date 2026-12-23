@@ -7,15 +7,19 @@ import { ConfirmProvider } from '@/components/ui/dialog'
 import { EmptyState, ErrorState, Loading } from '@/components/ui/layout'
 import { AuthCard, ForgotPasswordPage, LoginPage, ResetPasswordPage } from '@/features/auth/AuthPages'
 import { AuthProvider, useAuth, useIsAdmin, useProfileQuery } from '@/features/auth/AuthProvider'
-import { AppError, isConfigured, supabase } from '@/lib/supabase'
+import { isConfigured, supabase } from '@/lib/supabase'
 import { AppLayout, PageHeader } from './AppLayout'
 
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       staleTime: 30_000,
-      retry: (count, error) => count < 2 && error instanceof AppError && error.kind === 'network',
+      // The Supabase library already retries failed reads.
+      retry: false,
+      // Without this, screens wait silently while offline instead of saying so.
+      networkMode: 'always',
     },
+    mutations: { networkMode: 'always' },
   },
   // Any failed change is reported unless the screen handles it itself.
   mutationCache: new MutationCache({

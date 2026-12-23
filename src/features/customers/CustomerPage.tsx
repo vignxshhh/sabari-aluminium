@@ -72,15 +72,15 @@ function CustomerView({ customer }: { customer: CustomerSummary }) {
               <dd className="wrap-anywhere whitespace-pre-line">{value}</dd>
             </div>
           ))}
-          <div className="grid grid-cols-2 gap-3 border-t pt-3">
-            <div>
-              <dt className="text-[13px] text-muted">Total quoted</dt>
-              <dd className="font-semibold tabular-nums">{formatINR(customer.quotation_value)}</dd>
-            </div>
-            <div>
-              <dt className="text-[13px] text-muted">Last quotation</dt>
-              <dd>{formatDate(customer.last_quotation_date) || 'None'}</dd>
-            </div>
+        </dl>
+        <dl className="mt-3 grid grid-cols-2 gap-3 border-t pt-3">
+          <div>
+            <dt className="text-[13px] text-muted">Total quoted</dt>
+            <dd className="font-semibold tabular-nums">{formatINR(customer.quotation_value)}</dd>
+          </div>
+          <div>
+            <dt className="text-[13px] text-muted">Last quotation</dt>
+            <dd>{formatDate(customer.last_quotation_date) || 'None'}</dd>
           </div>
         </dl>
       </Card>
