@@ -8,7 +8,7 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 - [x] AUTH-2 (P3) Forgot password and password reset
 - [x] AUTH-3 (P3) Pages unavailable without login
 - [x] AUTH-4 (P2) Admin and Employee roles enforced by the database
-- [x] AUTH-5 (P7) Admin can change staff roles and deactivate staff; **changed:** logins are created in Supabase (D-09)
+- [x] AUTH-5 (P7) Admin can change staff roles and deactivate staff; admins add staff and set passwords in the app (D-09)
 
 ## Layout and usability (§4, §5, §31)
 

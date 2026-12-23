@@ -9,6 +9,7 @@ beforeAll(async () => {
   database = await createDatabase()
   draftId = (await database.save(sampleQuotation())).id
   sentId = (await database.save(sampleQuotation(), { status: 'sent' })).id
+  await database.as('employee', `insert into spec_options (list_name, value) values ('colour', 'Gold')`)
   await database.db.exec(`insert into storage.objects (bucket_id, name) values ('assets', 'logo.png')`)
 })
 
@@ -49,6 +50,7 @@ describe('admin-only actions', () => {
     ['add template', `insert into specification_templates (template_name) values ('t') returning id`],
     ['change template', `update specification_templates set rate = rate returning id`],
     ['upload branding', `insert into storage.objects (bucket_id, name) values ('assets', 'x.png') returning id`],
+    ['rename material option', `update spec_options set value = value returning id`],
     ['change staff', `select set_staff_access('${USERS.inactive}', 'Name', 'employee', false)`],
     ['restore', `select restore_backup('{"app":"sabari-aluminium","backupVersion":1,"customers":[],"products":[],"specification_templates":[],"spec_options":[],"quotations":[],"quotation_revisions":[],"quotation_sequences":[]}')`],
   ]
@@ -58,6 +60,16 @@ describe('admin-only actions', () => {
     expect(await allowed('employee', sql)).toBe(false)
     expect(await allowed('admin', sql)).toBe(true)
   })
+})
+
+it('only admins remove material options, and a changed login email reaches the staff list', async () => {
+  await database.as('employee', `insert into spec_options (list_name, value) values ('colour', 'Bronze')`)
+  const remove = `delete from spec_options where value = 'Bronze' returning id`
+  for (const actor of ['visitor', 'inactive', 'employee'] as const) expect(await allowed(actor, remove)).toBe(false)
+  expect(await allowed('admin', `update spec_options set list_name = 'track' returning id`)).toBe(false)
+  expect(await allowed('admin', remove)).toBe(true)
+  await database.db.exec(`update auth.users set email = 'changed@test' where id = '${USERS.inactive}'`)
+  expect(await database.as('admin', `select email from profiles where id = '${USERS.inactive}'`)).toEqual([{ email: 'changed@test' }])
 })
 
 describe('nobody can bypass the save function', () => {

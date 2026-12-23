@@ -32,7 +32,8 @@ The database makes every access decision. Hiding a button is only for convenienc
 
 - Add or change products, prices and templates
 - Change company details, branding, terms, and quotation or print defaults
-- Change staff roles and access
+- Add staff, and change their logins, roles and access
+- Rename or remove custom specification options
 - Delete quotations that were never issued
 - Export CSV, back up and restore
 
@@ -65,7 +66,7 @@ An employee can still copy data they are allowed to view; restricting export onl
 ## Keys
 
 - The browser uses only the project URL and the public (anon/publishable) key. These are designed to be public; database policies provide the protection.
-- **The service role key is never used by this app.** Do not put it in code, `.env`, chat or GitHub.
+- **The service role key is used only by the staff function, which runs on Supabase and receives it automatically.** Do not put it in code, `.env`, chat or GitHub.
 - `.env` files are ignored by Git; `.env.example` contains names only.
 
 ## Privacy

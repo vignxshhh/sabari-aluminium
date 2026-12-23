@@ -9,6 +9,7 @@ import { BrandingTab } from './BrandingTab'
 import { CompanyTab } from './CompanyTab'
 import { DataTab } from './DataTab'
 import { DefaultsTab } from './DefaultsTab'
+import { OptionsTab } from './OptionsTab'
 import { PrintingTab } from './PrintingTab'
 import { StaffTab } from './StaffTab'
 import { TermsTab } from './TermsTab'
@@ -18,6 +19,7 @@ const TABS: Record<string, { label: string; Tab: ComponentType<{ company: Compan
   branding: { label: 'Branding', Tab: BrandingTab },
   defaults: { label: 'Quotation defaults', Tab: DefaultsTab },
   terms: { label: 'Terms', Tab: TermsTab },
+  options: { label: 'Material options', Tab: OptionsTab },
   printing: { label: 'Printing', Tab: PrintingTab },
   staff: { label: 'Staff', Tab: StaffTab },
   data: { label: 'Data', Tab: DataTab },

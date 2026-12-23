@@ -2,6 +2,7 @@ import {
   Boxes,
   FilePlus2,
   Files,
+  KeyRound,
   LayoutDashboard,
   LayoutTemplate,
   LogOut,
@@ -19,6 +20,7 @@ import { Button, buttonStyles } from '@/components/ui/button'
 import { useConfirm } from '@/components/ui/dialog'
 import { Loading } from '@/components/ui/layout'
 import { useProfile } from '@/features/auth/AuthProvider'
+import { PasswordDialog } from '@/features/auth/PasswordDialog'
 import { cn } from '@/lib/cn'
 import { clearDrafts, hasDrafts } from '@/lib/drafts'
 import { supabase } from '@/lib/supabase'
@@ -70,6 +72,7 @@ export function AppLayout() {
   const { pathname } = useLocation()
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem('sidebar') === 'collapsed')
   const [menuOpen, setMenuOpen] = useState(false)
+  const [changingPassword, setChangingPassword] = useState(false)
   const [header, setHeader] = useState<HTMLElement | null>(null)
   const items = useMemo(() => NAVIGATION.filter((item) => !item.adminOnly || profile.role === 'admin'), [profile.role])
 
@@ -147,12 +150,22 @@ export function AppLayout() {
             <p className="truncate font-medium">{profile.full_name || profile.email}</p>
             <p className="text-xs text-teal-100">{profile.role === 'admin' ? 'Admin' : 'Employee'}</p>
           </div>
+          <button
+            type="button"
+            onClick={() => setChangingPassword(true)}
+            title={collapsed ? 'Change password' : undefined}
+            className="flex h-10 w-full items-center gap-3 rounded-lg px-3 hover:bg-white/10"
+          >
+            <KeyRound className="size-[18px] shrink-0" aria-hidden />
+            <span className={cn(collapsed && 'lg:sr-only')}>Change password</span>
+          </button>
           <button type="button" onClick={logOut} title={collapsed ? 'Log out' : undefined} className="flex h-10 w-full items-center gap-3 rounded-lg px-3 hover:bg-white/10">
             <LogOut className="size-[18px] shrink-0" aria-hidden />
             <span className={cn(collapsed && 'lg:sr-only')}>Log out</span>
           </button>
         </div>
       </aside>
+      {changingPassword && <PasswordDialog onClose={() => setChangingPassword(false)} />}
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b bg-white px-4 lg:px-6">
           <Button variant="ghost" size="icon" aria-label="Open menu" className="lg:hidden" onClick={() => setMenuOpen(true)}>

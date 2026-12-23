@@ -20,7 +20,7 @@ The owner answered the open questions and asked for the build to proceed on 23/1
 
 **D-08 Single business.** No `business_id` and no company isolation, because there is only one company. `businesses` and `business_settings` become one `company` record. Trade-off: serving several companies later would need a migration.
 
-**D-09 Staff logins created in the Supabase dashboard.** Creating them inside the app needs an extra server function holding a powerful secret key. New logins have no access until an admin activates them in the app.
+**D-09 Staff logins created in the app (changed 23/12/2026).** At first they were created in the Supabase dashboard, to avoid a server function. The owner asked for it in the app, so one small function (`supabase/functions/staff`) creates logins and changes a login's email or password. It asks the database whether the caller is an active admin, and Supabase supplies its secret key, which is never in this repository or the browser.
 
 **D-10 No audit log table.** Records keep who created and last updated them, and issued quotations keep revisions.
 

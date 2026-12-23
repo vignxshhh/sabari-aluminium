@@ -4,9 +4,10 @@ import { NumberInput } from '@/components/NumberInput'
 import { Button } from '@/components/ui/button'
 import { Dialog } from '@/components/ui/dialog'
 import { Field, Input, Select } from '@/components/ui/form'
-import { PRICING, PRODUCT_CATEGORIES } from '@/domain/options'
+import { PRICING } from '@/domain/options'
 import type { PricingMethod } from '@/domain/types'
 import { fullSpecifications, type Template, useProducts, useSaveTemplate } from './api'
+import { CategoryField } from './CategoryField'
 import { DescriptionFields, parseRate, rateProblem } from './DescriptionFields'
 
 /** `template` may be partial, so a duplicate can start from another template without its ID. */
@@ -35,7 +36,7 @@ export function TemplateDialog({ template = {}, onClose }: { template?: Partial<
       {
         ...(template.id && { id: template.id }),
         template_name: form.name.trim(),
-        category: form.category,
+        category: form.category.trim(),
         product_id: form.productId || null,
         pricing_method: (form.method || null) as PricingMethod | null,
         rate: parseRate(form.rate),
@@ -74,16 +75,7 @@ export function TemplateDialog({ template = {}, onClose }: { template?: Partial<
           <Field label="Template name" required error={submitted ? nameProblem : undefined}>
             {(props) => <Input {...props} autoFocus value={form.name} onChange={(event) => change({ name: event.target.value })} />}
           </Field>
-          <Field label="Product category">
-            {(props) => (
-              <Select {...props} value={form.category} onChange={(event) => change({ category: event.target.value })}>
-                <option value="">Any category</option>
-                {[...new Set([...PRODUCT_CATEGORIES, form.category])].filter(Boolean).map((category) => (
-                  <option key={category}>{category}</option>
-                ))}
-              </Select>
-            )}
-          </Field>
+          <CategoryField label="Product category" optional value={form.category} onChange={(category) => change({ category })} />
           <Field label="Product" hint="Filled in when the quotation has no product yet">
             {(props) => (
               <Select

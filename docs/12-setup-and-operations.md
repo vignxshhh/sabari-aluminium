@@ -38,8 +38,9 @@ The app builds to static files, so any static host works, such as Cloudflare Pag
 
 ## Adding staff
 
-1. Create their login in the Supabase dashboard.
-2. In the app, open Settings → Staff, set their name and role, and activate them.
+1. In the app, open Settings → Staff and press Add staff.
+2. Enter their name, email, role and a first password, and tell them in person.
+3. They can change it with Change password in the menu.
 
 When someone leaves, deactivate them the same day.
 

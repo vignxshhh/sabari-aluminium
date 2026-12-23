@@ -65,7 +65,8 @@ function useSaveRow<T extends { id: string }>(table: string, key: string) {
 export const useSaveProduct = () => useSaveRow<Product>('products', 'products')
 export const useSaveTemplate = () => useSaveRow<Template>('specification_templates', 'templates')
 
-interface SpecOption {
+export interface SpecOption {
+  id: string
   list_name: SpecList
   value: string
 }
@@ -74,19 +75,40 @@ interface SpecOption {
 export const useSpecOptions = () =>
   useQuery({
     queryKey: ['spec-options'],
-    queryFn: () => unwrap<SpecOption[]>(supabase.from('spec_options').select('list_name, value').order('created_at')),
+    queryFn: () => unwrap<SpecOption[]>(supabase.from('spec_options').select('id, list_name, value').order('created_at')),
   })
 
 export function useAddSpecOption() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: async (option: SpecOption) => {
+    mutationFn: async (option: Omit<SpecOption, 'id'>) => {
       const { error } = await supabase.from('spec_options').insert(option)
       // 23505: someone already added the same value, which is fine.
       if (error && error.code !== '23505') {
         throw new AppError('The custom value is used here, but could not be saved to the list.')
       }
     },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['spec-options'] }),
+  })
+}
+
+export function useSaveSpecOption() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ id, ...option }: Omit<SpecOption, 'id'> & { id?: string }) => {
+      const table = supabase.from('spec_options')
+      return unwrap<SpecOption>(
+        id ? table.update({ value: option.value }).eq('id', id).select().single() : table.insert(option).select().single(),
+      )
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['spec-options'] }),
+  })
+}
+
+export function useDeleteSpecOption() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (id: string) => unwrap<null>(supabase.from('spec_options').delete().eq('id', id)),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['spec-options'] }),
   })
 }

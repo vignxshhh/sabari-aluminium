@@ -8,6 +8,7 @@ import { Field, Input, Select } from '@/components/ui/form'
 import { PRICING, PRODUCT_CATEGORIES } from '@/domain/options'
 import type { PricingMethod } from '@/domain/types'
 import { fullSpecifications, type Product, useSaveProduct } from './api'
+import { CategoryField } from './CategoryField'
 import { DescriptionFields, parseRate, rateProblem } from './DescriptionFields'
 
 /** Adds a product, or edits the one given. */
@@ -26,6 +27,7 @@ export function ProductDialog({ product, onClose }: { product?: Product; onClose
   const change = (values: Partial<typeof form>) => setForm((current) => ({ ...current, ...values }))
   const problems = {
     name: !form.name.trim() ? 'Enter the product name' : form.name.length > 200 ? 'Keep this under 200 characters' : undefined,
+    category: form.category.trim() ? undefined : 'Enter the category',
     rate: rateProblem(form.rate),
   }
   const submit = () => {
@@ -35,7 +37,7 @@ export function ProductDialog({ product, onClose }: { product?: Product; onClose
       {
         ...(product && { id: product.id }),
         product_name: form.name.trim(),
-        category: form.category,
+        category: form.category.trim(),
         pricing_method: form.method,
         default_rate: parseRate(form.rate),
         default_specifications: form.specifications,
@@ -74,15 +76,7 @@ export function ProductDialog({ product, onClose }: { product?: Product; onClose
           <Field label="Product name" required error={submitted ? problems.name : undefined}>
             {(props) => <Input {...props} autoFocus value={form.name} onChange={(event) => change({ name: event.target.value })} />}
           </Field>
-          <Field label="Category">
-            {(props) => (
-              <Select {...props} value={form.category} onChange={(event) => change({ category: event.target.value })}>
-                {[...new Set([...PRODUCT_CATEGORIES, form.category])].map((category) => (
-                  <option key={category}>{category}</option>
-                ))}
-              </Select>
-            )}
-          </Field>
+          <CategoryField label="Category" error={submitted ? problems.category : undefined} value={form.category} onChange={(category) => change({ category })} />
           <Field label="Pricing">
             {(props) => (
               <Select {...props} value={form.method} onChange={(event) => change({ method: event.target.value as PricingMethod })}>
