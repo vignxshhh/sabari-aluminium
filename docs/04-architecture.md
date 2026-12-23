@@ -26,7 +26,7 @@ There is no separate application server. The database enforces permissions and r
 - **Data:** Supabase client with TanStack Query
 - **Arithmetic:** Decimal.js
 - **PDF:** jsPDF with a small layout file, `src/pdf/flow.ts`
-- **Charts:** Recharts, loaded only on the dashboard
+- **Charts:** small bar charts drawn with plain HTML, no library (D-18)
 - **Tests:** Vitest, and PGlite (PostgreSQL running inside the tests, so Docker is not needed)
 
 Stable, compatible versions are chosen at setup and fixed by the lockfile. New dependencies need a clear reason.

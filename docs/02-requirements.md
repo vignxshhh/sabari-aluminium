@@ -8,7 +8,7 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 - [x] AUTH-2 (P3) Forgot password and password reset
 - [x] AUTH-3 (P3) Pages unavailable without login
 - [x] AUTH-4 (P2) Admin and Employee roles enforced by the database
-- [ ] AUTH-5 (P7) Admin can change staff roles and deactivate staff; **changed:** logins are created in Supabase (D-09)
+- [x] AUTH-5 (P7) Admin can change staff roles and deactivate staff; **changed:** logins are created in Supabase (D-09)
 
 ## Layout and usability (§4, §5, §31)
 
@@ -22,7 +22,7 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 ## Quotation details (§9)
 
 - [x] QUO-1 (P2) Unique automatic number such as SA-2026-0001, safe with simultaneous users; **changed:** issued on first save (D-01)
-- [ ] QUO-2 (P7) Prefix, padding, and calendar-year, financial-year or continuous numbering configurable
+- [x] QUO-2 (P7) Prefix, padding, and calendar-year, financial-year or continuous numbering configurable
 - [x] QUO-3 (P4) Date defaults to today in India and is editable
 - [x] QUO-4 (P4) Optional valid-until, project name and reference number
 - [x] QUO-5 (P4) Prepared by, and status
@@ -82,7 +82,7 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 
 ## Terms (§26)
 
-- [ ] TRM-1 (P7) Reusable terms list managed in Settings
+- [x] TRM-1 (P7) Reusable terms list managed in Settings
 - [x] TRM-2 (P4) Select, edit, reorder and remove terms per quotation
 - [x] TRM-3 (P2) No terms printed by default; no percentages or warranty periods supplied
 
@@ -129,19 +129,19 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 
 ## Dashboard (§7)
 
-- [ ] DSH-1 (P7) Eight summary cards from live data
-- [ ] DSH-2 (P7) Monthly count, monthly value and status charts; never called revenue
-- [ ] DSH-3 (P7) Recent quotations and four quick actions
+- [x] DSH-1 (P7) Eight summary cards from live data
+- [x] DSH-2 (P7) Monthly count, monthly value and status charts; never called revenue
+- [x] DSH-3 (P7) Recent quotations and four quick actions
 
 ## Settings and data (§25)
 
-- [ ] SET-1 (P7) Company profile
-- [ ] SET-2 (P7) Upload, preview, replace and remove logo, right-hand artwork, letterhead and signature
-- [ ] SET-5 (P7) Resize and reposition logo, letterhead and signature
-- [ ] SET-3 (P7) Quotation defaults: number format, validity, status, pricing method, terms, GST, round-off
-- [ ] SET-4 (P7) Print defaults: mode, header height, margins, font size and show/hide options; A4 is the only paper size
-- [ ] DAT-1 (P7) CSV export of quotations, customers and products
-- [ ] DAT-2 (P7) JSON backup and validated, admin-only restore
+- [x] SET-1 (P7) Company profile
+- [x] SET-2 (P7) Upload, preview, replace and remove logo, right-hand artwork, letterhead and signature
+- [x] SET-5 (P7) Resize and reposition logo, letterhead and signature
+- [x] SET-3 (P7) Quotation defaults: number format, validity, status, pricing method, terms, GST, round-off
+- [x] SET-4 (P7) Print defaults: mode, header height, margins, font size and show/hide options; A4 is the only paper size
+- [x] DAT-1 (P7) CSV export of quotations, customers and products
+- [x] DAT-2 (P7) JSON backup and validated, admin-only restore
 
 ## Data integrity, security and reliability (§27 to §30)
 
@@ -150,7 +150,7 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 - [x] INT-3 (P2) Database recalculates totals before accepting a save
 - [x] INT-4 (P2) Branding files used by old quotations are retained
 - [x] SEC-1 (P2) Database security policies on every table and file bucket
-- [ ] SEC-2 (P7) Upload type and size checks
+- [x] SEC-2 (P7) Upload type and size checks
 - [x] SEC-3 (P0) No secrets in code; `.env.example` provided
 - [x] VAL-1 (P4) All validation rules, with clear messages
 - [x] VAL-2 (P4) Incomplete quotations can be saved as drafts

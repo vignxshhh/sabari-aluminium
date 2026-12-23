@@ -38,6 +38,8 @@ The owner answered the open questions and asked for the build to proceed on 23/1
 
 **D-17 jsPDF instead of React PDF.** Letterhead printing needs different margins on the first and later pages, with table headings repeated. A small layout file (`src/pdf/flow.ts`) on jsPDF gives exact control. Trade-off: the font (Noto Sans) covers English, ₹ and common symbols but not Tamil. The app warns when text cannot be printed.
 
+**D-18 No chart library.** The dashboard needs only simple bars, so they are drawn directly in about 90 lines. Recharts would have been larger than the rest of the dashboard.
+
 ## Alternatives considered for the overall design
 
 - **React app + Supabase (chosen):** no server to maintain; login, database and files in one service.

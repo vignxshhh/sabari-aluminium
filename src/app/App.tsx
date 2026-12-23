@@ -95,6 +95,7 @@ const Customers = page(() => import('@/features/customers/CustomersPage'), 'Cust
 const Customer = page(() => import('@/features/customers/CustomerPage'), 'CustomerPage')
 const Products = page(() => import('@/features/products/ProductsPage'), 'ProductsPage')
 const Templates = page(() => import('@/features/products/TemplatesPage'), 'TemplatesPage')
+const Settings = page(() => import('@/features/settings/SettingsPage'), 'SettingsPage')
 const Quotation = page(() => import('@/features/quotations/view/QuotationPage'), 'QuotationPage')
 const QuotationEditor = page(() => import('@/features/quotations/builder/QuotationEditorPage'), 'QuotationEditorPage')
 
@@ -117,7 +118,7 @@ const router = createBrowserRouter([
           { path: '/customers/:id', element: <Customer /> },
           { path: '/products', element: <Products /> },
           { path: '/templates', element: <Templates /> },
-          { element: <RequireAdmin />, children: [] },
+          { element: <RequireAdmin />, children: [{ path: '/settings', element: <Settings /> }] },
           {
             path: '*',
             element: (

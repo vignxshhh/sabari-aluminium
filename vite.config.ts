@@ -5,7 +5,7 @@ import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   // Loaded only on some pages; listing them avoids a page reload during development.
-  optimizeDeps: { include: ['jspdf', 'recharts'] },
+  optimizeDeps: { include: ['jspdf'] },
   plugins: [react(), tailwindcss()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   test: {
