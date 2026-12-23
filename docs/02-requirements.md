@@ -22,7 +22,7 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 ## Quotation details (§9)
 
 - [ ] QUO-1 (P2) Unique automatic number such as SA-2026-0001, safe with simultaneous users; **changed:** issued on first save (D-01)
-- [ ] QUO-2 (P7) Number format configurable
+- [ ] QUO-2 (P7) Prefix, padding, and calendar-year, financial-year or continuous numbering configurable
 - [ ] QUO-3 (P4) Date defaults to today in India and is editable
 - [ ] QUO-4 (P4) Optional valid-until, project name and reference number
 - [ ] QUO-5 (P4) Prepared by, and status
@@ -52,15 +52,17 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 - [ ] SPC-4 (P4) A manually edited description is never silently overwritten
 - [ ] TPL-1 (P6) Create, edit, duplicate and archive templates, linked to a category
 - [ ] TPL-2 (P4) Apply a template in a quotation without changing the original
+- [ ] TPL-4 (P6) A template can store a product, pricing method and rate
 - [ ] TPL-3 (P2) Preloaded "Standard White Aluminium Sliding Window" template
 
 ## Measurements and pricing (§14 to §17)
 
-- [ ] MEA-1 (P1) Feet and inches with fractional inches
-- [ ] MEA-2 (P1) Exact decimal arithmetic; each line rounded once
-- [ ] MEA-3 (P1) Per sq.ft, running foot, piece and fixed amount; **changed:** chosen per product group (D-03)
+- [x] MEA-1 (P1) Feet and inches with fractional inches
+- [x] MEA-2 (P1) Exact decimal arithmetic; each line rounded once
+- [x] MEA-12 (P1) Optional rounding up of sizes, set in Settings and per quotation; actual and billable sizes both kept and shown
+- [x] MEA-3 (P1) Per sq.ft, running foot, piece and fixed amount; **changed:** chosen per product group (D-03)
 - [ ] MEA-4 (P4) Only relevant fields shown; pricing unit shown beside the rate
-- [ ] MEA-5 (P1) Total sq.ft includes only area-priced items
+- [x] MEA-5 (P1) Total sq.ft includes only area-priced items
 - [ ] MEA-6 (P4) Optional location and remarks per row
 - [ ] MEA-7 (P4) Row table with serial, area per unit, total area, rate, amount and actions
 - [ ] MEA-8 (P4) Several product groups, each with several rows and a subtotal
@@ -72,17 +74,17 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 
 - [ ] CHG-1 (P4) Labour, installation, transportation, delivery, dismantling and custom charges
 - [ ] CHG-2 (P4) Each charge can be marked taxable
-- [ ] CHG-3 (P1) Fixed or percentage discount that cannot make the total negative
-- [ ] CHG-4 (P1) No GST (default), CGST + SGST, or IGST, with an editable rate
-- [ ] CHG-5 (P1) Optional round-off
+- [x] CHG-3 (P1) Fixed or percentage discount that cannot make the total negative
+- [x] CHG-4 (P1) No GST (default), CGST + SGST, or IGST, with an editable rate
+- [x] CHG-5 (P1) Optional round-off
 - [ ] SUM-1 (P4) Live sticky summary with every applicable line
-- [ ] SUM-2 (P1) Amount in words with lakh, crore and paise
+- [x] SUM-2 (P1) Amount in words with lakh, crore and paise
 
 ## Terms (§26)
 
 - [ ] TRM-1 (P7) Reusable terms list managed in Settings
 - [ ] TRM-2 (P4) Select, edit, reorder and remove terms per quotation
-- [ ] TRM-3 (P2) Suggested terms are switched off until the owner approves them
+- [ ] TRM-3 (P2) No terms printed by default; no percentages or warranty periods supplied
 
 ## PDF and printing (§20, §21)
 
@@ -94,7 +96,7 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 - [ ] PDF-6 (P5) Totals and words; unused rows hidden
 - [ ] PDF-7 (P5) Terms, closing, signature, signatory and optional page numbers
 - [ ] PDF-8 (P5) Plain A4 mode
-- [ ] PDF-9 (P5) Preprinted letterhead mode with adjustable, saved margins
+- [ ] PDF-9 (P5) Letterhead on page 1 only or on every page, with separate saved margins for first and later pages
 - [ ] PDF-10 (P5) Preview shows the reserved header space
 - [ ] PDF-11 (P5) Calibration test page
 - [ ] PDF-12 (P5) Clean page breaks: rows not split, table headers repeated, total and signature kept together where possible
@@ -135,6 +137,7 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 
 - [ ] SET-1 (P7) Company profile
 - [ ] SET-2 (P7) Upload, preview, replace and remove logo, right-hand artwork, letterhead and signature
+- [ ] SET-5 (P7) Resize and reposition logo, letterhead and signature
 - [ ] SET-3 (P7) Quotation defaults: number format, validity, status, pricing method, terms, GST, round-off
 - [ ] SET-4 (P7) Print defaults: mode, header height, margins, font size and show/hide options; A4 is the only paper size
 - [ ] DAT-1 (P7) CSV export of quotations, customers and products
@@ -148,7 +151,7 @@ This is the "nothing gets missed" list. `§` is the section of the original brie
 - [ ] INT-4 (P2) Branding files used by old quotations are retained
 - [ ] SEC-1 (P2) Database security policies on every table and file bucket
 - [ ] SEC-2 (P7) Upload type and size checks
-- [ ] SEC-3 (P0) No secrets in code; `.env.example` provided
+- [x] SEC-3 (P0) No secrets in code; `.env.example` provided
 - [ ] VAL-1 (P4) All validation rules, with clear messages
 - [ ] VAL-2 (P4) Incomplete quotations can be saved as drafts
 - [ ] REL-1 (P4) Unsaved work recovered after a crash or network failure

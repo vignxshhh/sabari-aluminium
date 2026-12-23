@@ -1,0 +1,27 @@
+[
+  { "name": "C1 standard window (sample quotation)", "groups": [{ "pricingMethod": "sqft", "rows": [{ "widthFt": "9", "widthIn": "0", "heightFt": "6", "heightIn": "0", "quantity": "2", "rate": "370" }] }], "expected": { "area": "108.000", "subtotal": "39960.00", "grandTotal": "39960.00" } },
+  { "name": "C2 feet and inches", "groups": [{ "pricingMethod": "sqft", "rows": [{ "widthFt": "4", "widthIn": "6", "heightFt": "5", "heightIn": "3", "quantity": "2", "rate": "400" }] }], "expected": { "area": "47.250", "subtotal": "18900.00", "grandTotal": "18900.00" } },
+  { "name": "C3 several products", "groups": [
+    { "pricingMethod": "sqft", "rows": [{ "widthFt": "9", "heightFt": "6", "quantity": "2", "rate": "370" }] },
+    { "pricingMethod": "sqft", "rows": [{ "widthFt": "4", "heightFt": "5", "quantity": "3", "rate": "370" }] },
+    { "pricingMethod": "sqft", "rows": [{ "widthFt": "3", "heightFt": "7", "quantity": "1", "rate": "450" }] }
+  ], "expected": { "area": "189.000", "subtotal": "71610.00", "grandTotal": "71610.00" } },
+  { "name": "C4 percentage discount", "groups": [{ "pricingMethod": "fixed", "rows": [{ "fixedAmount": "39960" }] }], "discount": { "type": "percent", "value": "10" }, "expected": { "discount": "3996.00", "grandTotal": "35964.00" } },
+  { "name": "C5 IGST", "groups": [{ "pricingMethod": "fixed", "rows": [{ "fixedAmount": "39960" }] }], "gst": { "mode": "igst", "rate": "18" }, "expected": { "taxable": "39960.00", "igst": "7192.80", "grandTotal": "47152.80" } },
+  { "name": "C6 per piece", "groups": [{ "pricingMethod": "piece", "rows": [{ "quantity": "5", "rate": "500" }] }], "expected": { "area": "0.000", "grandTotal": "2500.00" } },
+  { "name": "C7 running foot", "groups": [{ "pricingMethod": "rft", "rows": [{ "lengthFt": "10", "quantity": "2", "rate": "150" }] }], "expected": { "area": "0.000", "grandTotal": "3000.00" } },
+  { "name": "C8 fixed", "groups": [{ "pricingMethod": "fixed", "rows": [{ "fixedAmount": "5000" }] }], "expected": { "grandTotal": "5000.00" } },
+  { "name": "C9 CGST and SGST", "groups": [{ "pricingMethod": "fixed", "rows": [{ "fixedAmount": "39960" }] }], "gst": { "mode": "cgst_sgst", "rate": "18" }, "expected": { "cgst": "3596.40", "sgst": "3596.40", "igst": "0.00", "grandTotal": "47152.80" } },
+  { "name": "C10 mixed taxable charges with discount", "groups": [{ "pricingMethod": "fixed", "rows": [{ "fixedAmount": "10000" }] }], "charges": [{ "name": "Installation", "amount": "1000", "taxable": true }, { "name": "Transport", "amount": "1000", "taxable": false }], "discount": { "type": "percent", "value": "10" }, "gst": { "mode": "cgst_sgst", "rate": "18" }, "expected": { "charges": "2000.00", "discount": "1200.00", "taxable": "9900.00", "cgst": "891.00", "sgst": "891.00", "grandTotal": "12582.00" } },
+  { "name": "C11 sizes that do not divide evenly", "groups": [{ "pricingMethod": "sqft", "rows": [{ "widthFt": "4", "widthIn": "7", "heightFt": "5", "heightIn": "1", "quantity": "1", "rate": "370" }] }], "expected": { "area": "23.299", "grandTotal": "8620.49" } },
+  { "name": "C12 fractional inches", "groups": [{ "pricingMethod": "sqft", "rows": [{ "widthFt": "3", "widthIn": "6.5", "heightFt": "4", "heightIn": "6.25", "quantity": "3", "rate": "385.50" }] }], "expected": { "area": "48.034", "grandTotal": "18517.05" } },
+  { "name": "C13a round-off up at 50 paise", "groups": [{ "pricingMethod": "fixed", "rows": [{ "fixedAmount": "100.50" }] }], "roundOff": true, "expected": { "roundOff": "0.50", "grandTotal": "101.00" } },
+  { "name": "C13b round-off down", "groups": [{ "pricingMethod": "fixed", "rows": [{ "fixedAmount": "100.49" }] }], "roundOff": true, "expected": { "roundOff": "-0.49", "grandTotal": "100.00" } },
+  { "name": "C14a full discount", "groups": [{ "pricingMethod": "fixed", "rows": [{ "fixedAmount": "5000" }] }], "discount": { "type": "percent", "value": "100" }, "gst": { "mode": "igst", "rate": "18" }, "expected": { "discount": "5000.00", "taxable": "0.00", "igst": "0.00", "grandTotal": "0.00" } },
+  { "name": "C14b empty quotation", "groups": [], "gst": { "mode": "igst", "rate": "18" }, "expected": { "subtotal": "0.00", "taxable": "0.00", "grandTotal": "0.00" } },
+  { "name": "C15 round up to 3 inches", "roundingInches": "3", "groups": [{ "pricingMethod": "sqft", "rows": [{ "widthFt": "4", "widthIn": "7", "heightFt": "5", "heightIn": "1", "quantity": "1", "rate": "400" }] }], "expected": { "area": "24.938", "grandTotal": "9975.00" } },
+  { "name": "C16 exact multiples are not rounded further", "roundingInches": "6", "groups": [{ "pricingMethod": "sqft", "rows": [{ "widthFt": "9", "widthIn": "0", "heightFt": "6", "heightIn": "6", "quantity": "1", "rate": "100" }] }], "expected": { "area": "58.500", "grandTotal": "5850.00" } },
+  { "name": "C17 running foot rounded to 1 foot", "roundingInches": "12", "groups": [{ "pricingMethod": "rft", "rows": [{ "lengthFt": "10", "lengthIn": "1", "quantity": "2", "rate": "150" }] }], "expected": { "grandTotal": "3300.00" } },
+  { "name": "C18 custom fractional step", "roundingInches": "0.5", "groups": [{ "pricingMethod": "sqft", "rows": [{ "widthFt": "1", "widthIn": "0.1", "heightFt": "1", "heightIn": "0", "quantity": "1", "rate": "144" }] }], "expected": { "grandTotal": "150.00" } },
+  { "name": "C19 half paise rounds up", "groups": [{ "pricingMethod": "sqft", "rows": [{ "widthFt": "1", "widthIn": "6", "heightFt": "1", "heightIn": "0", "quantity": "1", "rate": "0.05" }] }], "expected": { "grandTotal": "0.08" } }
+]

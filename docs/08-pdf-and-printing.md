@@ -1,6 +1,6 @@
 # 8. PDF and printing
 
-One PDF is used for preview, download, print and sharing. It is a typed version of the current handwritten quotation. **The layout is provisional until the photo of that quotation is received (Q1).**
+One PDF is used for preview, download, print and sharing. It is a typed version of the current handwritten quotation.
 
 ## Page
 
@@ -42,16 +42,20 @@ Repeating table headers is the main technical risk in the PDF library, so it is 
 
 Prints everything, including the digital header. The header appears on page 1; later pages show the quotation number.
 
-## Preprinted letterhead mode
+## Preprinted letterhead modes
+
+- **First page only (default):** page 1 is letterhead, later pages are plain paper.
+- **Every page:** the header space is reserved on every page.
+
+In both:
 
 - No digital header or logo.
-- Adjustable top, bottom, left and right margins in millimetres.
-- Separate top margin for page 2 onwards (Q3).
+- Separate top, bottom, left and right margins in millimetres for the first page and later pages.
 - Preview shades the reserved header area; the shading is never printed.
 
 ## Print preferences
 
-Default mode, header height, four margins, page 2 top margin, font size, and show/hide for number, words, signature and page numbers.
+Default mode, header height, four margins each for first and later pages, font size, and show/hide for number, words, signature and page numbers.
 
 Admins save the shared defaults. Any user can save alignment for their own computer, because printers differ. Those values stay in that browser.
 

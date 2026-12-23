@@ -58,9 +58,7 @@ Each phase covers all items tagged with its number in the [requirements checklis
 
 ## Needed from the owner
 
-- **Before starting:** approval of these docs
 - **For live testing (from P3):** a Supabase project; see [Setup and operations](12-setup-and-operations.md)
-- **Before the PDF is final (P5):** photo of the handwritten quotation
 - **Before daily use:** logo and signature, letterhead test print, approved terms and rates
 
 Work continues without the Supabase project by testing the database locally, but real login, email and file storage stay **unverified** until it exists.

@@ -1,6 +1,6 @@
 # Sabari Aluminium Quotation Management System: project docs
 
-Status: **draft for owner review. No application code has been written yet.**
+Status: **approved to build on 23/12/2026.** Progress is tracked in the requirements checklist.
 
 Read in this order:
 

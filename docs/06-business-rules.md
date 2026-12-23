@@ -8,6 +8,14 @@ The browser and database must both follow this document exactly.
 - 12 or more inches are converted when leaving the field: 4 ft 14 in becomes 5 ft 2 in.
 - Width, height and length must be more than zero when their pricing method uses them.
 
+## Measurement rounding
+
+- Off by default. When on, each width, height and running length is rounded **up** to the next multiple of the chosen step in inches. A size already on a multiple is unchanged.
+- The new-quotation default comes from Settings and can be changed per quotation.
+- Billable sizes are used for area and price. Actual sizes are kept, and both are shown when they differ.
+
+Example: 4 ft 7 in × 5 ft 1 in with a 3-inch step is billed as 4 ft 9 in × 5 ft 3 in = 24.938 sq.ft.
+
 ## Line amounts
 
 Sizes are converted to inches and divided only at the end, so 4 ft 7 in is not rounded along the way.
@@ -56,8 +64,10 @@ Worked example: products ₹10,000, taxable installation ₹1,000, non-taxable t
 
 ## Numbering
 
-- Default format: prefix, year, four-digit number (SA-2026-0001). After 9999 it continues with five digits.
-- The year is the current year in India at first save. Each year starts at 1.
+- Calendar year (default): SA-2026-0001, restarting in January
+- Financial year: SA-2026-27-0001, restarting in April
+- Continuous: SA-0001, never restarting
+- The period is based on the date in India at first save. Numbers longer than the padding continue normally.
 - Changing the format affects new quotations only.
 
 ## Statuses

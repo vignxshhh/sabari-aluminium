@@ -1,6 +1,6 @@
 # 3. Decisions and open questions
 
-All decisions below are **proposed** until the owner approves these docs.
+The owner answered the open questions and asked for the build to proceed on 23/12/2026.
 
 ## Changes and clarifications to the brief
 
@@ -40,17 +40,22 @@ All decisions below are **proposed** until the owner approves these docs.
 - **Next.js:** its main benefits are public pages and search ranking, which a private tool does not need.
 - **Separate Node server:** more control, but another service to host, secure and update.
 
-## Questions for the owner
+## Owner's answers (23/12/2026)
 
-None stops the build from starting. The default is used until answered.
+- **Q1 Handwritten quotation:** received. Layout: "To" with the date on the right, centred product heading, dashed material lines, Size / Nos / Sq.ft / Rate / Amount table, closing at bottom right.
+- **Q2 Branding files:** coming later. Placeholder logo and blank signature space until then. Logo, letterhead and signature can be uploaded, replaced, resized, repositioned and previewed in Settings.
+- **Q3 Printing:** three modes: letterhead on page 1 only (default for letterhead printing), letterhead on every page, and plain paper with a digital header. First and later pages have separate margins.
+- **Q4 Measurement rounding:** exact by default. Settings offer rounding up to the next 1, 3, 6 or 12 inches or a custom step, and each quotation can override it. Actual and billable sizes are both kept.
+- **Q5 Terms:** none printed by default. Reusable terms can be managed and selected; no percentages or warranty periods are supplied.
+- **Q6 Numbering:** calendar year by default (SA-2026-0001). Financial year (SA-2026-27-0001) and continuous (SA-0001) are options, with a custom prefix and padding.
+- **Q7 Rates:** ₹370 per sq.ft for sliding windows only; others blank. Rates can differ by row. A template can store a product, its specifications and a rate.
 
-- **Q1 Photo of the handwritten quotation.** It has not been received. Default: follow the written sample in the brief. Needed before the PDF layout is final.
-- **Q2 Logo, letterhead and signature files.** Default: marked logo placeholder and a blank signature space.
-- **Q3 Page 2 onwards on letterhead paper.** Is it printed on letterhead or plain paper? Default: plain paper with a normal top margin; adjustable.
-- **Q4 Rounding measurements.** Do you charge exact sizes, or round up (for example to the next 3 inches)? Default: exact.
-- **Q5 Terms and conditions.** Which apply? Default: none printed.
-- **Q6 Numbering year.** Restart in January or April (financial year)? Default: January, matching SA-2026-0001.
-- **Q7 Product rates.** What are the usual rates? Default: ₹370 per sq.ft for sliding windows, from the sample; others blank.
+## Still to confirm
+
+- **Handwriting:** "Ebdm" beside plain glass is probably EPDM (rubber). It is left out of the starting template until confirmed.
+- **Customer spelling:** the photo appears to read "Chinna Nallambur"; the brief says "Chinna Nolambur". Only the test sample is affected.
+- **Signatory:** appears to read "G. V. Padamanaban". The signatory name stays blank in Settings until entered.
+- **Discount and GST (D-02):** confirm with the accountant.
 
 ## Known risks
 

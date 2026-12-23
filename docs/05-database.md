@@ -8,8 +8,9 @@ PostgreSQL on Supabase. IDs are UUIDs unless stated. Money is `numeric(14,2)`. E
 
 - **Profile:** company_name, address, phone_primary, phone_secondary, email, gstin, signatory_name
 - **Branding file paths:** logo_path, artwork_path, letterhead_path, signature_path
-- **Numbering:** number_prefix, number_format, number_padding
-- **Defaults:** default_validity_days, default_status, default_pricing_method, default_gst_mode, default_gst_rate, default_round_off
+- **Branding layout** (JSONB): size and position of each image in millimetres
+- **Numbering:** number_prefix, number_reset (`calendar`, `financial`, `continuous`), number_padding
+- **Defaults:** default_validity_days, default_status, default_pricing_method, default_gst_mode, default_gst_rate, default_round_off, default_rounding_inches (0 means exact)
 - **terms** (JSONB): list of text with an "included by default" flag
 - **print_preferences** (JSONB): see [PDF and printing](08-pdf-and-printing.md)
 
@@ -29,7 +30,7 @@ product_name, category, description, pricing_method, default_rate (may be blank)
 
 ### specification_templates
 
-template_name, category, specifications (JSONB), description, is_active
+template_name, category, product_id (optional), specifications (JSONB), description, pricing_method and rate (optional), is_active
 
 ### spec_options
 
@@ -52,7 +53,7 @@ quotation_id, revision_number, snapshot (JSONB, the full earlier quotation), cre
 
 ### quotation_sequences
 
-year (key), last_number
+period (key, such as `2026`, `2026-27` or `all`), last_number
 
 ## What `content` holds
 
@@ -63,11 +64,12 @@ company       profile and branding file paths
 groups[]      productId, productName, description, descriptionEdited,
               specifications, pricingMethod, subtotal
   rows[]      location, width/height/length in feet and inches,
-              quantity, areaPerUnit, totalArea, rate, amount, remarks
+              billable sizes, quantity, areaPerUnit, totalArea, rate, amount, remarks
 charges[]     name, amount, taxable
 discount      type, value
 gst           mode, rate
 roundOff      on or off
+roundingInches  0 for exact, otherwise the step
 terms[]
 totals        subtotal, charges, discount, taxable, cgst, sgst, igst,
               roundOff, grandTotal, amountInWords
@@ -109,4 +111,4 @@ Quotations: number, date, status, customer, updated date. Customers: name and ph
 
 ## Starting data
 
-Company profile, one product per category, the sliding window template, and suggested terms with "included by default" off. The sample quotation is a test case and is not added to live data.
+Company profile, one product per category, the sliding window template. The terms list starts empty. The sample quotation is a test case and is not added to live data.
