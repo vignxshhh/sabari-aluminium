@@ -6,6 +6,13 @@ import { toDataUrl } from '@/pdf/render'
 
 export const BRAND_IMAGES: BrandImage[] = ['logo', 'artwork', 'letterhead', 'signature']
 
+/** True when the server answered that there is no such file, rather than failing to answer. */
+function isNotFound(error: object) {
+  const reply = 'originalError' in error ? error.originalError : error
+  const status = reply && typeof reply === 'object' && 'status' in reply ? Number(reply.status) : 0
+  return status === 400 || status === 404
+}
+
 /** Uploaded files never change once saved (a replacement gets a new path), so they are kept in memory. */
 export const assetQuery = (path: string | null | undefined) =>
   queryOptions({
@@ -14,17 +21,28 @@ export const assetQuery = (path: string | null | undefined) =>
     staleTime: Infinity,
     queryFn: async () => {
       const { data, error } = await supabase.storage.from('assets').download(path!)
+      if (error && isNotFound(error)) return null
       if (error) throw new AppError('A logo, letterhead or signature image could not be loaded. Check the internet connection and try again.')
       return toDataUrl(data)
     },
   })
 
-/** The company's uploaded images as data URLs, ready for the PDF. */
+/**
+ * The company's uploaded images as data URLs, ready for the PDF. Files that no longer exist, such as
+ * after restoring a backup into a new project, are listed so the person can be told.
+ */
 export async function loadBrandImages(queryClient: QueryClient, company: CompanySnapshot) {
   const found = BRAND_IMAGES.filter((name) => company[`${name}_path`])
   const images = await Promise.all(found.map((name) => queryClient.fetchQuery(assetQuery(company[`${name}_path`]))))
-  return Object.fromEntries(found.map((name, index) => [name, images[index]!])) as Partial<Record<BrandImage, string>>
+  const loaded = found.map((name, index) => ({ name, image: images[index] }))
+  return {
+    images: Object.fromEntries(loaded.filter(({ image }) => image).map(({ name, image }) => [name, image])) as Partial<Record<BrandImage, string>>,
+    missingImages: loaded.filter(({ image }) => !image).map(({ name }) => name),
+  }
 }
+
+export const missingImagesText = (names: BrandImage[]) =>
+  `The ${names.join(' and ')} used when this quotation was made is no longer stored, so it is left out of the PDF.`
 
 /** A4 at 300 dots per inch. Larger pictures only make the PDF heavier. */
 const MAX_PIXELS = 3508

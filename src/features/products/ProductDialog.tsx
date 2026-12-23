@@ -32,7 +32,7 @@ export function ProductDialog({ product, onClose }: { product?: Product; onClose
   }
   const submit = () => {
     setSubmitted(true)
-    if (problems.name || problems.rate || form.description.length > 5000) return
+    if (Object.values(problems).some(Boolean) || form.description.length > 5000) return
     save.mutate(
       {
         ...(product && { id: product.id }),

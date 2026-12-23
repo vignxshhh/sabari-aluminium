@@ -33,7 +33,7 @@ export function SamplePreview({ company, print, mode }: { company: Company; prin
         revision: 0,
         isDraft: false,
         content: { ...SAMPLE, quotationDate: todayInIndia(), customer: { ...SAMPLE.customer, name: 'Example customer', billingAddress: 'Chennai' }, company: settings.company },
-        images: await loadBrandImages(queryClient, settings.company),
+        images: (await loadBrandImages(queryClient, settings.company)).images,
         mode: settings.mode,
         print: settings.print,
         showReserved: settings.mode !== 'plain',

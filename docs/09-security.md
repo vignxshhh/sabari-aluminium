@@ -47,7 +47,9 @@ An employee can still copy data they are allowed to view; restricting export onl
 - Quotations, revisions and number sequences cannot be written directly, only through the approved functions
 - Functions with raised privileges check the user first, use a fixed search path, and cannot be run by the public
 - Totals are recalculated and the company snapshot is taken by the database, so neither can be faked from the browser
-- Limits on text length, rows and content size prevent oversized records
+- Every stored quotation is checked for shape, text length, number of rows and matching totals, including those from a restored backup
+- Staff can write only the customer and option fields shown in the app, not IDs or dates
+- Each change to a customer keeps the previous details in `customer_history`, which only admins can read. To undo one, copy the old values back using the SQL Editor.
 
 ## Files
 
@@ -72,6 +74,17 @@ An employee can still copy data they are allowed to view; restricting export onl
 ## Privacy
 
 Only information needed for quotations is stored. No analytics or advertising trackers. Error messages do not include customer data. Backup files contain customer details and must be stored safely.
+
+## Known limits
+
+- After logging out, a login token that someone had already copied keeps working for up to an hour. Deactivating the person stops it at once.
+- Repeated password guessing is limited by Supabase itself. The local copy does not apply that limit, so check Authentication → Rate Limits on the live project.
+
+## Attack tests (23/12/2026)
+
+Run against a local copy: script injection in text fields across every screen and the PDF, database injection, forged and reused login tokens, gaining admin rights, disguised files, damaged backups, malformed and oversized data, redirects, framing by another site, password-reset link misuse and data left after logout. A separate code review was also done.
+
+No way was found to run a script, read data without permission or gain admin rights. Problems found and fixed: malformed quotations could break a page or make a PDF total differ from the saved one; damaged backups were accepted; customers could be overwritten with no way back; oversized entries could slow shared screens; unsaved work stayed on the computer when an inactive user logged out.
 
 ## Checks before going live
 

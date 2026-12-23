@@ -7,6 +7,7 @@ import { ConfirmProvider } from '@/components/ui/dialog'
 import { EmptyState, ErrorState, Loading } from '@/components/ui/layout'
 import { AuthCard, ForgotPasswordPage, LoginPage, ResetPasswordPage } from '@/features/auth/AuthPages'
 import { AuthProvider, useAuth, useIsAdmin, useProfileQuery } from '@/features/auth/AuthProvider'
+import { clearDrafts } from '@/lib/drafts'
 import { isConfigured, supabase } from '@/lib/supabase'
 import { AppLayout, PageHeader } from './AppLayout'
 
@@ -47,7 +48,13 @@ function RequireUser() {
           <Button onClick={() => profile.refetch()} loading={profile.isFetching}>
             Try again
           </Button>
-          <Button variant="outline" onClick={() => supabase.auth.signOut({ scope: 'local' })}>
+          <Button
+            variant="outline"
+            onClick={() => {
+              clearDrafts()
+              void supabase.auth.signOut({ scope: 'local' })
+            }}
+          >
             Log out
           </Button>
         </div>

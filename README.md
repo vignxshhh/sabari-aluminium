@@ -17,7 +17,8 @@ Built with React, TypeScript, Vite, Tailwind CSS and Supabase (PostgreSQL, login
    2. `supabase/migrations/20261223000002_security.sql`
    3. `supabase/migrations/20261223000003_functions.sql`
    4. `supabase/migrations/20261223000004_manage_lists_and_staff.sql`
-   5. `supabase/seed.sql` (company details, 13 products and one template)
+   5. `supabase/migrations/20261223000005_data_checks.sql`
+   6. `supabase/seed.sql` (company details, 13 products and one template)
 3. In **Authentication**, turn **off** "Allow new users to sign up", and set the minimum password length to 10.
 4. In **Authentication → URL Configuration**, set the Site URL to the app's address. Add `http://localhost:5173/reset-password` and `https://YOUR-ADDRESS/reset-password` as redirect URLs.
 5. In **Authentication → Users**, add the owner's login. Then run this once in the SQL Editor, with their email:
@@ -98,5 +99,5 @@ Prices are calculated in `src/domain/calculations.ts` and again by the database 
 - An internet connection is needed. Unsaved work is kept in the browser and offered again, but the app does not work offline.
 - PDFs print English, ₹ and common symbols. Tamil and other scripts are not supported; the app shows a warning.
 - WhatsApp cannot attach a file from a computer. The PDF is downloaded and WhatsApp opens with the message, ready for you to attach it. Phones that support file sharing attach it directly.
-- The JSON backup does not include logins or uploaded images. Keep the original logo, letterhead and signature files.
+- The JSON backup does not include logins or uploaded images. Keep the original logo, letterhead and signature files. After restoring into a new project, older quotations print without their images, and the app says so.
 - A4 is the only paper size.

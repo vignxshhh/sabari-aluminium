@@ -1,4 +1,4 @@
-import type { Margins } from '@/domain/company'
+import type { BrandImage, Margins } from '@/domain/company'
 import { AppError } from '@/lib/supabase'
 import type { Fonts } from './flow'
 import boldUrl from './fonts/NotoSans-Bold.ttf?url'
@@ -43,6 +43,8 @@ export interface FinishedPdf {
   blob: Blob
   /** Characters that could not be printed. */
   missing: string[]
+  /** Uploaded images that no longer exist. */
+  missingImages?: BrandImage[]
 }
 
 export const renderQuotation = (input: QuotationDocumentInput) =>
